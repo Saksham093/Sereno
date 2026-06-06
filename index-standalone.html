@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sereno — Calm through exam season</title>
+<meta name="theme-color" content="#163A40" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   SERENO — warm, calm wellness companion for students
+   Design system: warm sand base + Sereno teal/sage brand
+   ============================================================ */
+:root{
+  /* warm neutrals */
+  --sand-0:#FCF8F2;
+  --sand-1:#F5EEE3;
+  --sand-2:#ECE1D2;
+  --sand-3:#E1D2BE;
+  --paper:#FFFDF9;
+
+  /* brand teals (from Sereno lotus) */
+  --ink:#163A40;
+  --ink-soft:#2B5158;
+  --teal:#2E6E78;
+  --teal-deep:#1B4C54;
+  --sage:#9CC4B7;
+  --sage-soft:#C8E0D7;
+
+  /* warm accents */
+  --peach:#E9AE90;
+  --clay:#D98A6B;
+  --lav:#B7A6CC;
+  --gold:#DAB76C;
+  --rose:#E2A0A0;
+
+  --line:rgba(22,58,64,.12);
+  --line-2:rgba(22,58,64,.07);
+  --shadow-1:0 1px 2px rgba(22,58,64,.05), 0 8px 24px rgba(22,58,64,.06);
+  --shadow-2:0 2px 6px rgba(22,58,64,.07), 0 20px 50px rgba(22,58,64,.12);
+  --glass:rgba(255,253,249,.62);
+  --glass-2:rgba(255,253,249,.42);
+
+  --r-s:14px; --r-m:20px; --r-l:28px; --r-xl:36px;
+
+  --serif:'Newsreader', Georgia, serif;
+  --sans:'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+
+  --app-w:430px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:#E7DDCD;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;color:inherit}
+::selection{background:var(--sage-soft)}
+
+/* ---------- ambient backdrop (desktop letterbox) ---------- */
+#bg{
+  position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(50% 40% at 18% 12%, rgba(200,224,215,.9), transparent 70%),
+    radial-gradient(46% 38% at 88% 20%, rgba(233,174,144,.55), transparent 70%),
+    radial-gradient(60% 50% at 80% 92%, rgba(183,166,204,.5), transparent 72%),
+    radial-gradient(50% 44% at 10% 90%, rgba(156,196,183,.6), transparent 70%),
+    linear-gradient(160deg,#EFE6D7,#E4D8C6);
+}
+#bg::after{content:"";position:absolute;inset:-20%;
+  background:radial-gradient(40% 30% at 50% 30%, rgba(255,255,255,.35), transparent 70%);
+  animation:drift 26s ease-in-out infinite alternate;}
+@keyframes drift{from{transform:translate3d(-3%,-2%,0) scale(1.05)}to{transform:translate3d(4%,3%,0) scale(1.1)}}
+
+/* ---------- app shell (the phone) ---------- */
+#root{position:relative;z-index:1;height:100%}
+.shell{
+  position:relative;
+  width:min(var(--app-w),100vw);
+  height:min(932px,100vh);
+  margin:0 auto;
+  background:var(--sand-0);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow-2);
+}
+@media(min-width:480px){
+  #root{display:flex;align-items:center;justify-content:center;padding:18px}
+  .shell{height:min(900px,calc(100vh - 36px));border-radius:46px;
+    border:1px solid rgba(255,255,255,.6);}
+}
+
+/* scene background inside the app, swappable per screen */
+.scene{position:absolute;inset:0;z-index:0;transition:opacity .6s ease}
+.scene--dawn{background:
+  radial-gradient(70% 45% at 50% 0%, rgba(233,174,144,.4), transparent 60%),
+  radial-gradient(80% 50% at 80% 100%, rgba(183,166,204,.32), transparent 70%),
+  radial-gradient(70% 40% at 10% 92%, rgba(156,196,183,.4), transparent 70%),
+  linear-gradient(180deg,var(--sand-0),var(--sand-1));}
+.scene--calm{background:
+  radial-gradient(80% 50% at 50% 0%, rgba(200,224,215,.6), transparent 65%),
+  radial-gradient(70% 45% at 85% 90%, rgba(183,166,204,.3), transparent 70%),
+  linear-gradient(180deg,var(--sand-0),#EFEFE9);}
+
+/* the scrolling viewport for a screen */
+.view{position:relative;z-index:2;flex:1;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view-pad{padding:0 22px calc(120px + env(safe-area-inset-bottom))}
+
+/* status bar */
+.statusbar{position:relative;z-index:3;display:flex;justify-content:space-between;
+  align-items:center;padding:14px 26px 6px;font-size:14px;font-weight:600;color:var(--ink);}
+.statusbar .sb-icons{display:flex;gap:7px;align-items:center;opacity:.85}
+
+/* ---------- type ---------- */
+.display{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.04;color:var(--ink)}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.lead{font-family:var(--serif);font-size:19px;line-height:1.45;color:var(--ink-soft)}
+.muted{color:var(--ink-soft);opacity:.8}
+.serif-it{font-family:var(--serif);font-style:italic}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-weight:600;font-size:16px;border-radius:99px;padding:15px 24px;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--ink);color:var(--sand-0);box-shadow:0 10px 24px rgba(22,58,64,.24)}
+.btn-primary:hover{background:var(--teal-deep)}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 10px 24px rgba(46,110,120,.3)}
+.btn-ghost{background:rgba(255,253,249,.7);color:var(--ink);border:1px solid var(--line)}
+.btn-block{display:flex;width:100%}
+.btn-lg{padding:18px 26px;font-size:17px}
+
+/* ---------- cards ---------- */
+.card{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r-l);
+  box-shadow:var(--shadow-1)}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.1);
+  -webkit-backdrop-filter:blur(18px) saturate(1.1);border:1px solid rgba(255,255,255,.55);
+  border-radius:var(--r-l);box-shadow:var(--shadow-1)}
+.pad{padding:20px}
+.pad-l{padding:24px}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:99px;
+  font-size:14px;font-weight:600;background:rgba(255,253,249,.7);border:1px solid var(--line);
+  color:var(--ink-soft);transition:all .18s ease}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--sand-0);border-color:var(--ink)}
+
+/* ---------- bottom nav ---------- */
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:20;
+  padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+  display:flex;justify-content:space-around;align-items:flex-end;
+  background:linear-gradient(180deg, rgba(252,248,242,0), rgba(252,248,242,.92) 38%);
+}
+.nav-inner{display:flex;justify-content:space-around;align-items:center;gap:4px;width:100%;
+  background:var(--glass);backdrop-filter:blur(20px) saturate(1.1);
+  -webkit-backdrop-filter:blur(20px) saturate(1.1);
+  border:1px solid rgba(255,255,255,.6);border-radius:28px;padding:9px 8px;
+  box-shadow:var(--shadow-2)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:7px 4px;border-radius:18px;color:var(--ink-soft);opacity:.62;
+  font-size:10.5px;font-weight:600;letter-spacing:.01em;transition:all .2s ease}
+.nav-btn .ic{transition:transform .2s ease}
+.nav-btn[data-active="true"]{opacity:1;color:var(--teal-deep)}
+.nav-btn[data-active="true"] .ic{transform:translateY(-1px)}
+
+/* sheet / modal */
+.scrim{position:absolute;inset:0;z-index:40;background:rgba(22,58,64,.32);
+  backdrop-filter:blur(3px);display:flex;align-items:flex-end;animation:fade .25s ease}
+.sheet{background:var(--sand-0);width:100%;border-radius:30px 30px 0 0;
+  padding:10px 22px calc(26px + env(safe-area-inset-bottom));max-height:92%;overflow-y:auto;
+  box-shadow:0 -10px 40px rgba(22,58,64,.25);animation:slideup .32s cubic-bezier(.2,.8,.2,1);scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.grabber{width:42px;height:5px;border-radius:99px;background:var(--line);margin:8px auto 14px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideup{from{transform:translateY(40px);opacity:.4}to{transform:translateY(0);opacity:1}}
+
+/* logo */
+.logo-mark{display:block}
+.wordmark{font-family:var(--serif);letter-spacing:.04em;font-weight:500;color:var(--ink)}
+
+/* helpers */
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.gap-s{gap:8px}.gap-m{gap:12px}.gap-l{gap:16px}
+.grow{flex:1}
+.center{align-items:center;justify-content:center}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.full{width:100%}
+.tap{transition:transform .15s ease}.tap:active{transform:scale(.97)}
+.fade-in{animation:fadein .5s ease both}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.19s}.d4{animation-delay:.26s}.d5{animation-delay:.33s}
+
+/* segmented */
+.seg{display:flex;background:rgba(22,58,64,.06);border-radius:99px;padding:4px;gap:4px}
+.seg button{flex:1;padding:9px 12px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--ink-soft)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow-1)}
+
+/* inputs */
+.field{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);
+  padding:15px 17px;font-size:16px;outline:none;transition:border .2s ease, box-shadow .2s}
+.field:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(46,110,120,.12)}
+textarea.field{resize:none;line-height:1.5}
+
+/* progress dots */
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:all .3s ease}
+.dots i[data-on="true"]{background:var(--teal);width:20px}
+
+
+/* ============================================================
+   Onboarding & auth: keep the footer button pinned and visible,
+   let the question area scroll if it's tall. Applies on every size.
+   ============================================================ */
+.shell:not(:has(.rail)) > .view{
+  display:flex;
+  flex-direction:column;
+}
+.shell:not(:has(.rail)) > .view > .view-pad:not(.auth-pad){
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-height:0;          /* allow inner scroll instead of overflow */
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001s !important;transition-duration:.05s !important}
+}
+
+/* ============================================================
+   RESPONSIVE: phone frame on mobile → full-width app on desktop
+   ============================================================ */
+
+/* side rail is hidden by default (mobile-first) */
+.rail{display:none}
+
+/* Auth form spacing */
+.auth-field{display:block;margin-bottom:14px}
+.auth-field .kicker{display:block;margin-bottom:7px;font-size:11px}
+
+@media (min-width:900px){
+  body{overflow:hidden}
+  #root{display:block;height:100vh;padding:0}
+
+  /* Default desktop shell = full viewport, no phone frame. */
+  .shell{
+    width:100vw;max-width:none;height:100vh;
+    margin:0;border-radius:0;border:none;
+    background:var(--sand-0);
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+  /* hide the faux phone status bar on desktop */
+  .shell > .statusbar{display:none}
+
+  /* Auth & onboarding (no side rail): show as a centered card that can
+     scroll internally so the footer button is always reachable. */
+  .shell:not(:has(.rail)) > .view{
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    overflow-y:auto;
+  }
+  .shell:not(:has(.rail)) .view-pad,
+  .shell:not(:has(.rail)) .auth-pad{
+    max-width:480px;
+    width:100%;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+    /* the inline min-height:100% on these screens, combined with flex-start
+       + scroll above, keeps the bottom button on-screen and reachable */
+    min-height:auto;
+  }
+  /* vertically center shorter screens (auth) without clipping taller ones */
+  .shell:not(:has(.rail)) .auth-pad{
+    min-height:100%;
+    justify-content:center;
+  }
+
+  /* Tabbed app shell (has a .rail) = sidebar + content grid. */
+  .shell:has(.rail){
+    display:grid;
+    grid-template-columns:248px 1fr;
+    grid-template-rows:1fr;
+  }
+
+  .rail{
+    display:flex;flex-direction:column;gap:6px;
+    grid-row:1;grid-column:1;
+    padding:26px 16px;border-right:1px solid var(--line);
+    background:var(--paper);
+  }
+  .rail-brand{padding:4px 10px 22px}
+  .rail-nav{display:flex;flex-direction:column;gap:4px}
+  .rail-btn{
+    display:flex;align-items:center;gap:13px;
+    padding:13px 15px;border-radius:16px;
+    font-size:15.5px;font-weight:600;color:var(--ink-soft);
+    text-align:left;transition:background .18s,color .18s;
+  }
+  .rail-btn:hover{background:var(--sand-1)}
+  .rail-btn[data-active="true"]{background:rgba(46,110,120,.1);color:var(--teal-deep)}
+
+  /* main content stage scrolls; centred reading column for comfort */
+  .stage{
+    grid-row:1;grid-column:2;
+    min-height:0;overflow:hidden;position:relative;
+  }
+  .stage .view{padding-bottom:40px}
+  .stage .view-pad{
+    max-width:760px;margin:0 auto;
+    padding-left:32px;padding-right:32px;
+    padding-bottom:48px;
+  }
+  /* the bottom tab bar is mobile-only */
+  .shell > .nav{display:none}
+
+  /* let dashboards breathe into two columns on wide screens */
+  .stage .view-pad.dash{max-width:1100px}
+}
+
+@media (min-width:1280px){
+  .shell{grid-template-columns:280px 1fr}
+}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+<script>
+(function(){var h=['useState','useEffect','useRef','useCallback','useMemo','useContext','createContext','useLayoutEffect'];h.forEach(function(k){window[k]=React[k];});})();
+</script>
+<script>
+/* ============================================================
+   SERENO store — client persistence layer
+   Mirrors the production SQLite schema (users, moods, journal,
+   chats, settings) in localStorage so the app works offline and
+   survives refresh. In production these same shapes are written
+   through a PHP API to SQLite; the React layer is identical.
+   ============================================================ */
+(function () {
+  const KEY = 'sereno.db.v1';
+  const ROUTE_KEY = 'sereno.route.v1';
+
+  const seed = {
+    profile: {
+      name: '', exam: '', examDate: '', stage: '', focus: [],
+      sleep: '', coping: '', onboarded: false, createdAt: 0
+    },
+    moods: [],     // {id, ts, score(1-5), label, triggers[], note}
+    journal: [],   // {id, ts, prompt, text}
+    chats: [],     // {id, role, content, ts}
+    settings: {
+      contacts: [],          // {id, name, phone}
+      helplineRegion: 'IN',
+      reminderHour: 20
+    }
+  };
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return structuredClone(seed);
+      const data = JSON.parse(raw);
+      // shallow-merge to tolerate schema growth
+      return {
+        profile: { ...seed.profile, ...(data.profile || {}) },
+        moods: data.moods || [],
+        journal: data.journal || [],
+        chats: data.chats || [],
+        settings: { ...seed.settings, ...(data.settings || {}) }
+      };
+    } catch (e) {
+      console.warn('store load failed', e);
+      return structuredClone(seed);
+    }
+  }
+
+  let state = load();
+  const subs = new Set();
+
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { console.warn('persist failed', e); }
+  }
+  function emit() { subs.forEach(fn => { try { fn(state); } catch (e) {} }); }
+
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  const Store = {
+    get: () => state,
+    subscribe(fn) { subs.add(fn); return () => subs.delete(fn); },
+
+    // generic patch
+    update(patch) {
+      state = typeof patch === 'function' ? patch(state) : { ...state, ...patch };
+      persist(); emit();
+    },
+
+    setProfile(p) {
+      state = { ...state, profile: { ...state.profile, ...p } };
+      persist(); emit();
+    },
+
+    completeOnboarding(p) {
+      state = { ...state, profile: { ...state.profile, ...p, onboarded: true, createdAt: Date.now() } };
+      persist(); emit();
+    },
+
+    addMood(m) {
+      const entry = { id: uid(), ts: Date.now(), triggers: [], note: '', ...m };
+      state = { ...state, moods: [entry, ...state.moods] };
+      persist(); emit();
+      return entry;
+    },
+
+    addJournal(j) {
+      const entry = { id: uid(), ts: Date.now(), prompt: '', text: '', ...j };
+      state = { ...state, journal: [entry, ...state.journal] };
+      persist(); emit();
+      return entry;
+    },
+    deleteJournal(id) {
+      state = { ...state, journal: state.journal.filter(e => e.id !== id) };
+      persist(); emit();
+    },
+
+    addChat(role, content) {
+      const entry = { id: uid(), role, content, ts: Date.now() };
+      state = { ...state, chats: [...state.chats, entry] };
+      persist(); emit();
+      return entry;
+    },
+    clearChat() { state = { ...state, chats: [] }; persist(); emit(); },
+
+    setSettings(s) {
+      state = { ...state, settings: { ...state.settings, ...s } };
+      persist(); emit();
+    },
+    addContact(c) {
+      const entry = { id: uid(), ...c };
+      state = { ...state, settings: { ...state.settings, contacts: [...state.settings.contacts, entry] } };
+      persist(); emit();
+    },
+    removeContact(id) {
+      state = { ...state, settings: { ...state.settings, contacts: state.settings.contacts.filter(c => c.id !== id) } };
+      persist(); emit();
+    },
+
+    reset() {
+      state = structuredClone(seed);
+      persist(); emit();
+      try { localStorage.removeItem(ROUTE_KEY); } catch (e) {}
+    },
+
+    // ---- route persistence (survives refresh) ----
+    getRoute() {
+      try { return JSON.parse(localStorage.getItem(ROUTE_KEY)) || null; }
+      catch (e) { return null; }
+    },
+    setRoute(r) {
+      try { localStorage.setItem(ROUTE_KEY, JSON.stringify(r)); } catch (e) {}
+    }
+  };
+
+  // ---------- derived helpers ----------
+  Store.derive = {
+    streak(moods) {
+      if (!moods.length) return 0;
+      const days = new Set(moods.map(m => new Date(m.ts).toDateString()));
+      let n = 0; const d = new Date();
+      // allow today OR yesterday to start the streak
+      if (!days.has(d.toDateString())) d.setDate(d.getDate() - 1);
+      while (days.has(d.toDateString())) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    },
+    last7(moods) {
+      const out = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
+        const dayMoods = moods.filter(m => new Date(m.ts).toDateString() === d.toDateString());
+        const avg = dayMoods.length ? dayMoods.reduce((s, m) => s + m.score, 0) / dayMoods.length : null;
+        out.push({ date: d, score: avg, count: dayMoods.length });
+      }
+      return out;
+    },
+    topTriggers(moods) {
+      const counts = {};
+      moods.forEach(m => (m.triggers || []).forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+      return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    },
+    todayMood(moods) {
+      const today = new Date().toDateString();
+      return moods.find(m => new Date(m.ts).toDateString() === today) || null;
+    }
+  };
+
+  window.SerenoStore = Store;
+})();
+
+/* ============================================================
+   Sereno API client — talks to /api/index.php
+   Token is kept in localStorage; every call sends it as a Bearer.
+   All methods return parsed JSON or throw an Error with a clean message.
+   ============================================================ */
+(function () {
+  const BASE = (window.SERENO_API_BASE || 'api/index.php');
+  const TOKEN_KEY = 'sereno.token.v1';
+
+  const getToken = () => {
+    try { return localStorage.getItem(TOKEN_KEY) || null; } catch (e) { return null; }
+  };
+  const setToken = (t) => {
+    try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  };
+
+  async function call(action, { method = 'POST', body = null } = {}) {
+    const headers = { 'Content-Type': 'application/json' };
+    const token = getToken();
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+
+    // Belt-and-braces: some shared hosts strip the Authorization header,
+    // so also include the token in the JSON body for non-GET requests.
+    let payload = body;
+    if (token && method !== 'GET') {
+      payload = { ...(body || {}), token };
+    }
+
+    const url = BASE + '?action=' + encodeURIComponent(action)
+      + (token && method === 'GET' ? '&token=' + encodeURIComponent(token) : '');
+    let res;
+    try {
+      res = await fetch(url, {
+        method,
+        headers,
+        body: method === 'GET' || payload === null ? undefined : JSON.stringify(payload),
+      });
+    } catch (e) {
+      throw new Error('Cannot reach the server. Check your connection.');
+    }
+
+    let data = {};
+    try { data = await res.json(); } catch (e) {}
+
+    if (!res.ok) {
+      if (res.status === 401) setToken(null);
+      throw new Error(data.error || 'Request failed (' + res.status + ').');
+    }
+    return data;
+  }
+
+  const Api = {
+    getToken,
+    isAuthed: () => !!getToken(),
+
+    async register(email, name, password) {
+      const d = await call('register', { body: { email, name, password } });
+      setToken(d.token);
+      return d.user;
+    },
+    async login(email, password) {
+      const d = await call('login', { body: { email, password } });
+      setToken(d.token);
+      return d.user;
+    },
+    async logout() {
+      try { await call('logout', { body: {} }); } catch (e) {}
+      setToken(null);
+    },
+
+    bootstrap: () => call('bootstrap', { method: 'GET' }),
+    saveProfile: (profile) => call('profile', { body: { profile } }),
+    addMood: (m) => call('mood', { body: m }),
+    addJournal: (prompt, text) => call('journal', { body: { prompt, text } }),
+    deleteJournal: (id) => call('journal.delete', { body: { id } }),
+    chat: (message) => call('chat', { body: { message } }),
+    clearChat: () => call('chat.clear', { body: {} }),
+    addContact: (name, phone) => call('contact', { body: { name, phone } }),
+    deleteContact: (id) => call('contact.delete', { body: { id } }),
+
+    _setToken: setToken, // exposed for tests
+  };
+
+  window.SerenoApi = Api;
+})();
+
+/* ============================================================
+   Sereno sync — connects the local SerenoStore to the PHP backend.
+
+   Strategy: optimistic local-first. The UI reads/writes SerenoStore
+   exactly as before (instant, offline-tolerant). This layer:
+     - hydrates the store from /bootstrap after login,
+     - mirrors each mutation to the server,
+     - reconciles server-assigned ids where it matters.
+
+   If the network fails, the local copy still works and the user isn't
+   blocked; the change is simply not yet on the server.
+   ============================================================ */
+(function () {
+  const Store = window.SerenoStore;
+  const Api = window.SerenoApi;
+  if (!Store || !Api) return;
+
+  let online = true;
+  const setOnline = (v) => { online = v; };
+
+  async function hydrate() {
+    const data = await Api.bootstrap();
+    Store.update((s) => ({
+      ...s,
+      profile: { ...s.profile, ...(data.user.profile || {}), name: data.user.name, onboarded: !!(data.user.profile && data.user.profile.onboarded) },
+      moods: data.moods || [],
+      journal: data.journal || [],
+      chats: data.chats || [],
+      settings: { ...s.settings, contacts: data.contacts || [] },
+    }));
+    return data;
+  }
+
+  /* Wrap selected Store mutators so they also hit the API. We keep the
+     original local behaviour and fire the network call in the background. */
+  const Sync = {
+    online: () => online,
+
+    async register(email, name, password) {
+      const user = await Api.register(email, name, password);
+      await hydrate();
+      return user;
+    },
+    async login(email, password) {
+      await Api.login(email, password);
+      return hydrate();
+    },
+    async logout() {
+      await Api.logout();
+      Store.reset();
+    },
+    hydrate,
+
+    saveProfile(profile) {
+      Store.setProfile(profile);
+      Api.saveProfile(Store.get().profile).catch(() => setOnline(false));
+    },
+
+    completeOnboarding(p) {
+      Store.completeOnboarding(p);
+      Api.saveProfile(Store.get().profile).catch(() => setOnline(false));
+    },
+
+    addMood(m) {
+      const local = Store.addMood(m);
+      Api.addMood({ score: m.score, label: m.label || '', triggers: m.triggers || [], note: m.note || '' })
+        .then((d) => { if (d.mood) reconcile('moods', local.id, d.mood.id); })
+        .catch(() => setOnline(false));
+      return local;
+    },
+
+    addJournal(j) {
+      const local = Store.addJournal(j);
+      Api.addJournal(j.prompt || '', j.text)
+        .then((d) => { if (d.entry) reconcile('journal', local.id, d.entry.id); })
+        .catch(() => setOnline(false));
+      return local;
+    },
+    deleteJournal(id) {
+      Store.deleteJournal(id);
+      if (typeof id === 'number') Api.deleteJournal(id).catch(() => setOnline(false));
+    },
+
+    /* Chat goes through the server so the AI key stays server-side.
+       Returns the assistant reply text. */
+    async sendChat(message) {
+      Store.addChat('user', message);
+      try {
+        const d = await Api.chat(message);
+        Store.addChat('assistant', d.reply.content);
+        return { reply: d.reply.content, crisis: d.crisis };
+      } catch (e) {
+        const fb = localFallback(message);
+        Store.addChat('assistant', fb.reply);
+        return fb;
+      }
+    },
+    clearChat() {
+      Store.clearChat();
+      Api.clearChat().catch(() => setOnline(false));
+    },
+
+    addContact(c) {
+      Store.addContact(c);
+      Api.addContact(c.name, c.phone).catch(() => setOnline(false));
+    },
+    removeContact(id) {
+      Store.removeContact(id);
+      if (typeof id === 'number') Api.deleteContact(id).catch(() => setOnline(false));
+    },
+  };
+
+  function reconcile(key, oldId, newId) {
+    Store.update((s) => ({
+      ...s,
+      [key]: s[key].map((row) => (row.id === oldId ? { ...row, id: newId } : row)),
+    }));
+  }
+
+  const CRISIS_RE = /(kill myself|end my life|suicid|don'?t want to live|want to die|hurt myself|self.?harm|no reason to live|better off dead)/i;
+  function localFallback(message) {
+    const crisis = CRISIS_RE.test(message);
+    if (crisis) return { crisis: true, reply: "I'm really glad you told me. What you're feeling matters, and you deserve support right now — please call Tele-MANAS at 14416, they're kind and there 24/7. I'm here with you too." };
+    if (/panic|anx|scared|fail|behind|can'?t|overwhelm|stress|tired/i.test(message))
+      return { crisis: false, reply: "That sounds genuinely heavy, and it makes sense to feel this way. Let's not fix it all at once — could we try three slow breaths, then look at just the next small step?" };
+    return { crisis: false, reply: "I hear you, and thank you for sharing that. Tell me a little more about what today has felt like — I'm listening." };
+  }
+
+  window.SerenoSync = Sync;
+})();
+</script>
+
+<script type="text/babel" data-presets="react">
+/* ===== icons.jsx ===== */
+/* Line icons — clean 1.7px stroke set, Lucide-style. */
+const Ic = ({ d, size = 24, sw = 1.7, fill = 'none', children, ...p }) => (
+  <svg className="ic" width={size} height={size} viewBox="0 0 24 24" fill={fill}
+    stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" {...p}>
+    {d ? <path d={d} /> : children}
+  </svg>
+);
+
+const Icon = {
+  home: (p) => <Ic {...p}><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" /></Ic>,
+  lotus: (p) => <Ic {...p}><path d="M12 21c-4.5 0-8-2.6-8-5.8 0 0 3.2.2 5.4 2M12 21c4.5 0 8-2.6 8-5.8 0 0-3.2.2-5.4 2" /><path d="M12 21c-2.4-1.4-3.6-3.8-3.6-6.2C8.4 11.5 10 9 12 7.2 14 9 15.6 11.5 15.6 14.8c0 2.4-1.2 4.8-3.6 6.2Z" /></Ic>,
+  wind: (p) => <Ic {...p}><path d="M3 8h10a2.5 2.5 0 1 0-2.5-2.5" /><path d="M3 12h14a2.5 2.5 0 1 1-2.5 2.5" /><path d="M3 16h7a2 2 0 1 1-2 2" /></Ic>,
+  chat: (p) => <Ic {...p}><path d="M21 11.5a8 8 0 0 1-11.5 7.2L4 20l1.3-4.2A8 8 0 1 1 21 11.5Z" /><path d="M9 11h.01M12.5 11h.01M16 11h.01" /></Ic>,
+  book: (p) => <Ic {...p}><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 0 4 21.5Z" /><path d="M4 5.5A2.5 2.5 0 0 0 6.5 8H20" /></Ic>,
+  user: (p) => <Ic {...p}><circle cx="12" cy="8" r="3.4" /><path d="M5.5 20a6.5 6.5 0 0 1 13 0" /></Ic>,
+  spark: (p) => <Ic {...p}><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" /><circle cx="12" cy="12" r="3" /></Ic>,
+  heart: (p) => <Ic {...p}><path d="M12 20s-7-4.4-9.3-8.6C1.1 8.3 2.7 5 6 5c2 0 3.2 1.2 4 2.3C10.8 6.2 12 5 14 5c3.3 0 4.9 3.3 3.3 6.4C19 15.6 12 20 12 20Z" /></Ic>,
+  plus: (p) => <Ic {...p}><path d="M12 5v14M5 12h14" /></Ic>,
+  send: (p) => <Ic {...p}><path d="M5 12 20 5l-4.5 15-3.5-6.5L5 12Z" /></Ic>,
+  back: (p) => <Ic {...p}><path d="M15 5l-7 7 7 7" /></Ic>,
+  close: (p) => <Ic {...p}><path d="M6 6l12 12M18 6 6 18" /></Ic>,
+  chevR: (p) => <Ic {...p}><path d="M9 5l7 7-7 7" /></Ic>,
+  phone: (p) => <Ic {...p}><path d="M5 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z" /></Ic>,
+  bell: (p) => <Ic {...p}><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" /><path d="M10 19a2 2 0 0 0 4 0" /></Ic>,
+  moon: (p) => <Ic {...p}><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" /></Ic>,
+  sun: (p) => <Ic {...p}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19" /></Ic>,
+  leaf: (p) => <Ic {...p}><path d="M5 19c0-8 5-13 14-13 0 9-5 14-14 13Z" /><path d="M5 19c3-4 6-6 9-7" /></Ic>,
+  anchor: (p) => <Ic {...p}><circle cx="12" cy="5" r="2" /><path d="M12 7v13M5 13a7 7 0 0 0 14 0M5 13H3m16 0h2" /></Ic>,
+  download: (p) => <Ic {...p}><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" /></Ic>,
+  trash: (p) => <Ic {...p}><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13" /></Ic>,
+  shield: (p) => <Ic {...p}><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6Z" /><path d="M9.5 12l1.8 1.8L15 10" /></Ic>,
+  chart: (p) => <Ic {...p}><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-7" /></Ic>,
+  flame: (p) => <Ic {...p}><path d="M12 3c1 3-2 4-2 7a2 2 0 1 0 4 0c0-.7-.2-1.3-.5-1.8C15 10 17 12 17 15a5 5 0 0 1-10 0c0-4 5-6 5-12Z" /></Ic>,
+  target: (p) => <Ic {...p}><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r=".6" fill="currentColor" /></Ic>,
+  edit: (p) => <Ic {...p}><path d="M4 20h4L18.5 9.5a2 2 0 0 0-3-3L5 17v3Z" /><path d="M13.5 6.5l3 3" /></Ic>,
+  mic: (p) => <Ic {...p}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></Ic>,
+};
+window.Icon = Icon;
+
+/* ===== ui.jsx ===== */
+/* Shared UI primitives, store hook, and app constants */
+const { useState, useEffect, useRef, useCallback, useMemo } = React;
+
+/* ---- store hook (subscribe to SerenoStore) ---- */
+function useSereno() {
+  const [state, setState] = useState(window.SerenoStore.get());
+  useEffect(() => window.SerenoStore.subscribe(setState), []);
+  return [state, window.SerenoStore];
+}
+
+/* ---- a ticking clock for greetings / live time ---- */
+function useClock(intervalMs = 30000) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), intervalMs);
+    return () => clearInterval(id);
+  }, [intervalMs]);
+  return now;
+}
+
+/* ---- constants ---- */
+const MOODS = [
+  { score: 5, label: 'Great',   color: '#7FB89E', face: 'glad' },
+  { score: 4, label: 'Good',    color: '#9CC4B7', face: 'good' },
+  { score: 3, label: 'Okay',    color: '#DAB76C', face: 'flat' },
+  { score: 2, label: 'Low',     color: '#E9AE90', face: 'low' },
+  { score: 1, label: 'Struggling', color: '#D98A6B', face: 'sad' },
+];
+
+const TRIGGERS = [
+  'Exam pressure', 'Syllabus left', 'Mock score', 'Comparison',
+  'Parents', 'Sleep', 'No breaks', 'Self-doubt', 'Phone/Social',
+  'Health', 'Future worry', 'Loneliness'
+];
+
+const EXAMS = ['NEET', 'JEE', 'CUET', 'CAT', 'GATE', 'UPSC', 'Board Exams', 'Other'];
+
+const AFFIRMATIONS = [
+  'You are more than a rank.',
+  'A calm mind solves faster than a racing one.',
+  'Rest is part of the work, not a break from it.',
+  'One question at a time. One breath at a time.',
+  'Your worth was never on the answer sheet.',
+  'Progress is quiet. Trust that it is happening.',
+  'You have survived every hard day so far.',
+  'Falling behind today is not falling behind forever.',
+];
+
+const HELPLINES = {
+  IN: [
+    { name: 'Tele-MANAS (Govt. of India)', phone: '14416', note: '24×7 mental health support' },
+    { name: 'KIRAN Mental Health', phone: '1800-599-0019', note: 'Toll-free, 13 languages' },
+    { name: 'Vandrevala Foundation', phone: '9999-666-555', note: '24×7 counselling' },
+    { name: 'iCall (TISS)', phone: '9152-987-821', note: 'Mon–Sat, 8am–10pm' },
+  ]
+};
+
+/* ---- Logo ---- */
+function Logo({ size = 34, withWord = false, word = 'Sereno' }) {
+  return (
+    <div className="row" style={{ gap: 9, alignItems: 'center' }}>
+      <img src="assets/sereno-mark.png" className="logo-mark" width={size} alt="Sereno"
+        style={{ height: 'auto' }} />
+      {withWord && <span className="wordmark" style={{ fontSize: size * .62 }}>{word}</span>}
+    </div>
+  );
+}
+
+/* ---- Status bar (faux iOS) ---- */
+function StatusBar() {
+  const now = useClock(20000);
+  const t = new Date(now).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M/i, '');
+  return (
+    <div className="statusbar">
+      <span>{t}</span>
+      <div className="sb-icons">
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1" opacity=".4"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.7c2 0 3.8.8 5.1 2l1.1-1.2A9 9 0 0 0 8 .8 9 9 0 0 0 1.8 3.5l1.1 1.2A7.3 7.3 0 0 1 8 2.7Z"/><path d="M8 6.1c1 0 2 .4 2.7 1.1l1.1-1.2A6 6 0 0 0 8 4.2a6 6 0 0 0-3.8 1.8l1.1 1.2A3.8 3.8 0 0 1 8 6.1Z"/><circle cx="8" cy="9.6" r="1.6"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="1" y="1.5" width="20" height="9" rx="2.5" stroke="currentColor" strokeOpacity=".4"/><rect x="2.6" y="3" width="15" height="6" rx="1.4" fill="currentColor"/><rect x="22.5" y="4.3" width="1.6" height="3.4" rx=".8" fill="currentColor" fillOpacity=".5"/></svg>
+      </div>
+    </div>
+  );
+}
+
+/* ---- Bottom sheet ---- */
+function Sheet({ open, onClose, children }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="scrim" onClick={onClose}>
+      <div className="sheet" onClick={e => e.stopPropagation()}>
+        <div className="grabber" />
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/* ---- Mood face (tiny svg) ---- */
+function MoodFace({ score, size = 30, color = 'currentColor' }) {
+  const mouths = {
+    5: 'M8 14c1.5 2.6 6.5 2.6 8 0', 4: 'M8.5 14c1.3 1.8 5.7 1.8 7 0',
+    3: 'M8.5 14.5h7', 2: 'M8.5 15c1.3-1.4 5.7-1.4 7 0', 1: 'M8 15.5c1.5-2.4 6.5-2.4 8 0'
+  };
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color}
+      strokeWidth="1.8" strokeLinecap="round">
+      <circle cx="9" cy="10" r=".4" fill={color} stroke="none" />
+      <circle cx="15" cy="10" r=".4" fill={color} stroke="none" />
+      <circle cx="9" cy="10" r="1.1" />
+      <circle cx="15" cy="10" r="1.1" />
+      <path d={mouths[score] || mouths[3]} />
+    </svg>
+  );
+}
+
+/* small util */
+function greeting(d = new Date()) {
+  const h = d.getHours();
+  if (h < 5) return 'Still up';
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  if (h < 21) return 'Good evening';
+  return 'Winding down';
+}
+function relTime(ts) {
+  const s = (Date.now() - ts) / 1000;
+  if (s < 60) return 'just now';
+  if (s < 3600) return Math.floor(s / 60) + 'm ago';
+  if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+  const d = Math.floor(s / 86400);
+  if (d === 1) return 'yesterday';
+  if (d < 7) return d + 'd ago';
+  return new Date(ts).toLocaleDateString([], { month: 'short', day: 'numeric' });
+}
+
+Object.assign(window, {
+  useSereno, useClock, MOODS, TRIGGERS, EXAMS, AFFIRMATIONS, HELPLINES,
+  Logo, StatusBar, Sheet, MoodFace, greeting, relTime
+});
+
+/* ===== auth.jsx ===== */
+/* Auth — sign in / create account. Gates the app before onboarding. */
+function Auth({ onAuthed }) {
+  const [mode, setMode] = useState('register'); // 'register' | 'login'
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const isReg = mode === 'register';
+  const valid = email.includes('@') && password.length >= 8 && (!isReg || name.trim());
+
+  async function submit() {
+    if (!valid || busy) return;
+    setBusy(true); setError('');
+    try {
+      if (isReg) await window.SerenoSync.register(email.trim(), name.trim(), password);
+      else await window.SerenoSync.login(email.trim(), password);
+      onAuthed();
+    } catch (e) {
+      setError(e.message || 'Something went wrong. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="view">
+      <div className="scene scene--dawn" />
+      <div className="view-pad auth-pad" style={{ minHeight: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div className="rise" style={{ textAlign: 'center', marginBottom: 26 }}>
+          <BreathingLotus size={104} />
+          <h1 className="display" style={{ fontSize: 34, marginTop: 12 }}>
+            {isReg ? <>Welcome to <span className="serif-it" style={{ color: 'var(--teal)' }}>Sereno</span></> : 'Welcome back'}
+          </h1>
+          <p className="lead" style={{ marginTop: 6, fontSize: 16.5 }}>
+            {isReg ? 'A calm companion for exam season.' : 'Your calm is right where you left it.'}
+          </p>
+        </div>
+
+        <div className="card pad-l rise d1" role="form" aria-label={isReg ? 'Create account' : 'Sign in'}>
+          {isReg && (
+            <label className="auth-field">
+              <span className="kicker" style={{ color: 'var(--ink-soft)' }}>Your name</span>
+              <input className="field" value={name} autoComplete="name"
+                onChange={(e) => setName(e.target.value)} placeholder="What should we call you?" />
+            </label>
+          )}
+          <label className="auth-field">
+            <span className="kicker" style={{ color: 'var(--ink-soft)' }}>Email</span>
+            <input className="field" type="email" value={email} autoComplete="email"
+              onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+          </label>
+          <label className="auth-field">
+            <span className="kicker" style={{ color: 'var(--ink-soft)' }}>Password</span>
+            <input className="field" type="password" value={password}
+              autoComplete={isReg ? 'new-password' : 'current-password'}
+              onChange={(e) => setPassword(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && submit()}
+              placeholder={isReg ? 'At least 8 characters' : 'Your password'} />
+          </label>
+
+          {error && (
+            <p role="alert" style={{ color: 'var(--clay)', fontSize: 14, margin: '4px 0 0' }}>{error}</p>
+          )}
+
+          <button className="btn btn-primary btn-block btn-lg" style={{ marginTop: 18, opacity: valid && !busy ? 1 : .5 }}
+            disabled={!valid || busy} onClick={submit}>
+            {busy ? 'One moment…' : isReg ? 'Create my space' : 'Sign in'}
+          </button>
+        </div>
+
+        <p className="muted rise d2" style={{ textAlign: 'center', fontSize: 14, marginTop: 18 }}>
+          {isReg ? 'Already have an account? ' : 'New to Sereno? '}
+          <button onClick={() => { setMode(isReg ? 'login' : 'register'); setError(''); }}
+            style={{ color: 'var(--teal)', fontWeight: 600, textDecoration: 'underline' }}>
+            {isReg ? 'Sign in' : 'Create one'}
+          </button>
+        </p>
+        <p className="muted rise d3" style={{ textAlign: 'center', fontSize: 11.5, marginTop: 14 }}>
+          Private by design · your reflections are encrypted in transit
+        </p>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { Auth });
+
+/* ===== onboarding.jsx ===== */
+/* Onboarding — runs once. Warm multi-step intro that builds the student profile. */
+function Onboarding() {
+  const [state, store] = useSereno();
+  const [step, setStep] = useState(0);
+  const [p, setP] = useState({
+    name: state.profile.name || '', exam: '', stage: '', focus: [], sleep: '', coping: ''
+  });
+  const set = (k, v) => setP(s => ({ ...s, [k]: v }));
+  const toggleFocus = (t) => setP(s => ({
+    ...s, focus: s.focus.includes(t) ? s.focus.filter(x => x !== t) : [...s.focus, t]
+  }));
+
+  const TOTAL = 5; // question steps after welcome (name comes from signup)
+  const next = () => setStep(s => s + 1);
+  const back = () => setStep(s => Math.max(0, s - 1));
+  const finish = () => window.SerenoSync.completeOnboarding(p);
+
+  /* ---------- WELCOME ---------- */
+  if (step === 0) {
+    return (
+      <div className="view">
+        <div className="scene scene--dawn" />
+        <div className="view-pad" style={{ paddingTop: 8, minHeight: '100%', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', gap: 22 }}>
+            <BreathingLotus size={150} />
+            <div className="rise d1">
+              <div className="kicker" style={{ marginBottom: 14 }}>Sereno · for students</div>
+              <h1 className="display" style={{ fontSize: 42, maxWidth: 320 }}>
+                {p.name ? <>Welcome, <span className="serif-it" style={{ color: 'var(--teal)' }}>{p.name.split(' ')[0]}.</span></>
+                        : <>Find your calm<br />through every<br /><span className="serif-it" style={{ color: 'var(--teal)' }}>exam season.</span></>}
+              </h1>
+            </div>
+            <p className="lead rise d2" style={{ maxWidth: 290 }}>
+              A quiet companion to track your mood, ease the pressure, and remember you are more than a result.
+            </p>
+          </div>
+          <div className="rise d3" style={{ paddingBottom: 8 }}>
+            <button className="btn btn-primary btn-block btn-lg" onClick={next}>
+              Let’s begin <Icon.chevR size={18} />
+            </button>
+            <p className="muted" style={{ textAlign: 'center', fontSize: 12.5, marginTop: 14 }}>
+              Private by design · your reflections stay on your device
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------- QUESTION SHELL ---------- */
+  const canNext = {
+    1: !!p.exam, 2: !!p.stage, 3: p.focus.length > 0, 4: !!p.sleep, 5: !!p.coping
+  }[step];
+
+  return (
+    <div className="view">
+      <div className="scene scene--dawn" />
+      <div className="view-pad" style={{ paddingTop: 4, display: 'flex', flexDirection: 'column' }}>
+        <div className="row between" style={{ padding: '6px 0 18px', flexShrink: 0 }}>
+          <button className="chip" onClick={back} style={{ padding: 10, width: 42, justifyContent: 'center' }}>
+            <Icon.back size={18} />
+          </button>
+          <div className="dots">
+            {Array.from({ length: TOTAL }).map((_, i) =>
+              <i key={i} data-on={i === step - 1} />)}
+          </div>
+          <div style={{ width: 42 }} />
+        </div>
+
+        <div className="grow rise" key={step} style={{ overflowY: 'auto', minHeight: 0 }}>
+          {step === 1 && (
+            <Q title="Which exam are you walking toward?" hint="So we can speak to what you’re really facing.">
+              <div className="row wrap gap-s">
+                {EXAMS.map(e =>
+                  <button key={e} className="chip" aria-pressed={p.exam === e}
+                    onClick={() => set('exam', e)} style={{ fontSize: 15, padding: '12px 18px' }}>{e}</button>)}
+              </div>
+            </Q>
+          )}
+
+          {step === 2 && (
+            <Q title="Where are you right now?" hint="There’s no wrong answer — every stage has its weight.">
+              <div className="col gap-m">
+                {[
+                  ['Still preparing', 'Months to go', 'leaf'],
+                  ['The final stretch', 'Weeks away', 'flame'],
+                  ['Exams underway', 'In the thick of it', 'target'],
+                  ['Waiting for results', 'The hardest quiet', 'moon'],
+                ].map(([t, s, ic]) =>
+                  <OptionRow key={t} icon={ic} title={t} sub={s}
+                    active={p.stage === t} onClick={() => set('stage', t)} />)}
+              </div>
+            </Q>
+          )}
+
+          {step === 3 && (
+            <Q title="What’s weighing on you lately?" hint="Pick any that fit. This shapes your check-ins.">
+              <div className="row wrap gap-s">
+                {TRIGGERS.map(t =>
+                  <button key={t} className="chip" aria-pressed={p.focus.includes(t)}
+                    onClick={() => toggleFocus(t)} style={{ fontSize: 14.5 }}>{t}</button>)}
+              </div>
+            </Q>
+          )}
+
+          {step === 4 && (
+            <Q title="How has your sleep been?" hint="Rest and the mind move together.">
+              <div className="col gap-m">
+                {[
+                  ['Barely any', 'Under 5 hours'],
+                  ['Not enough', '5–6 hours'],
+                  ['Getting by', '6–7 hours'],
+                  ['Pretty good', '7+ hours'],
+                ].map(([t, s]) =>
+                  <OptionRow key={t} icon="moon" title={t} sub={s}
+                    active={p.sleep === t} onClick={() => set('sleep', t)} />)}
+              </div>
+            </Q>
+          )}
+
+          {step === 5 && (
+            <Q title="When it gets heavy, what helps you most?" hint="We’ll lead with this when you need a reset.">
+              <div className="col gap-m">
+                {[
+                  ['Breathing & stillness', 'wind'],
+                  ['Talking it out', 'chat'],
+                  ['Moving my body', 'anchor'],
+                  ['Quiet time alone', 'leaf'],
+                  ['Writing it down', 'book'],
+                ].map(([t, ic]) =>
+                  <OptionRow key={t} icon={ic} title={t}
+                    active={p.coping === t} onClick={() => set('coping', t)} />)}
+              </div>
+            </Q>
+          )}
+        </div>
+
+        <div style={{ paddingTop: 14, paddingBottom: 6, flexShrink: 0 }}>
+          {step < TOTAL ? (
+            <button className="btn btn-primary btn-block btn-lg" disabled={!canNext}
+              onClick={next} style={{ opacity: canNext ? 1 : .4 }}>
+              Continue <Icon.chevR size={18} />
+            </button>
+          ) : (
+            <button className="btn btn-primary btn-block btn-lg" disabled={!canNext}
+              onClick={finish} style={{ opacity: canNext ? 1 : .4 }}>
+              Enter my space <Icon.lotus size={18} />
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Q({ title, hint, children }) {
+  return (
+    <div>
+      <h2 className="display" style={{ fontSize: 30, marginBottom: 10 }}>{title}</h2>
+      {hint && <p className="muted" style={{ fontSize: 15.5, marginBottom: 24, lineHeight: 1.5 }}>{hint}</p>}
+      {children}
+    </div>
+  );
+}
+
+function OptionRow({ icon, title, sub, active, onClick }) {
+  const I = Icon[icon] || Icon.leaf;
+  return (
+    <button className="card tap full" onClick={onClick}
+      style={{
+        display: 'flex', alignItems: 'center', gap: 15, padding: '16px 18px', textAlign: 'left',
+        border: active ? '1.5px solid var(--teal)' : '1px solid var(--line)',
+        background: active ? 'rgba(46,110,120,.07)' : 'var(--paper)'
+      }}>
+      <span style={{
+        width: 44, height: 44, borderRadius: 14, display: 'grid', placeItems: 'center', flexShrink: 0,
+        background: active ? 'var(--teal)' : 'var(--sand-1)', color: active ? '#fff' : 'var(--teal)'
+      }}><I size={22} /></span>
+      <span className="col" style={{ gap: 2 }}>
+        <span style={{ fontWeight: 600, fontSize: 16.5 }}>{title}</span>
+        {sub && <span className="muted" style={{ fontSize: 13.5 }}>{sub}</span>}
+      </span>
+      <span className="grow" />
+      {active && <span style={{ color: 'var(--teal)' }}><Icon.spark size={18} /></span>}
+    </button>
+  );
+}
+
+/* Animated breathing lotus used in onboarding + breathe screen */
+function BreathingLotus({ size = 140, running = true }) {
+  return (
+    <div style={{ position: 'relative', width: size, height: size, display: 'grid', placeItems: 'center' }}>
+      <div style={{
+        position: 'absolute', inset: 0, borderRadius: '50%',
+        background: 'radial-gradient(circle, rgba(156,196,183,.5), transparent 65%)',
+        animation: running ? 'breathe 9s ease-in-out infinite' : 'none'
+      }} />
+      <div style={{
+        position: 'absolute', width: '74%', height: '74%', borderRadius: '50%',
+        border: '1px solid rgba(46,110,120,.25)',
+        animation: running ? 'breathe 9s ease-in-out infinite .2s' : 'none'
+      }} />
+      <img src="assets/sereno-mark.png" width={size * .52} alt="" style={{ height: 'auto', position: 'relative' }} />
+      <style>{`@keyframes breathe{0%,100%{transform:scale(.82);opacity:.7}50%{transform:scale(1.12);opacity:1}}`}</style>
+    </div>
+  );
+}
+
+Object.assign(window, { Onboarding, BreathingLotus, OptionRow });
+
+/* ===== home.jsx ===== */
+/* Home dashboard + mood check-in sheet */
+function Home({ go }) {
+  const [state] = useSereno();
+  const { profile, moods } = state;
+  const now = useClock(60000);
+  const [checkin, setCheckin] = useState(false);
+
+  const today = window.SerenoStore.derive.todayMood(moods);
+  const streak = window.SerenoStore.derive.streak(moods);
+
+  const [affIdx, setAffIdx] = useState(() => new Date().getDate() % AFFIRMATIONS.length);
+  useEffect(() => {
+    const id = setInterval(() => setAffIdx(i => (i + 1) % AFFIRMATIONS.length), 12000);
+    return () => clearInterval(id);
+  }, []);
+
+  const reflection = useMemo(() => buildReflection(profile, moods), [profile, moods, today]);
+  const reco = recommendActivity(profile, today);
+
+  return (
+    <div className="view">
+      <div className="scene scene--dawn" />
+      <div className="view-pad" style={{ paddingTop: 6 }}>
+
+        <div className="row between rise" style={{ marginBottom: 22 }}>
+          <div className="col" style={{ gap: 2 }}>
+            <span className="muted" style={{ fontSize: 14.5 }}>{greeting(new Date(now))},</span>
+            <span className="display" style={{ fontSize: 26 }}>{profile.name || 'friend'}</span>
+          </div>
+          <button className="tap" onClick={() => go('me')} style={{
+            width: 46, height: 46, borderRadius: '50%', background: 'var(--ink)', color: 'var(--sand-0)',
+            display: 'grid', placeItems: 'center', fontFamily: 'var(--serif)', fontSize: 19, fontWeight: 500,
+            boxShadow: 'var(--shadow-1)'
+          }}>{(profile.name || 'Y').slice(0, 1).toUpperCase()}</button>
+        </div>
+
+        <div className="rise d1" style={{ marginBottom: 20, textAlign: 'center', padding: '6px 4px 14px' }}>
+          <BreathingLotus size={84} />
+          <p className="display" key={affIdx} style={{ fontSize: 25, marginTop: 8, lineHeight: 1.2 }}>
+            <span className="serif-it" style={{ animation: 'fadein .8s ease' }}>“{AFFIRMATIONS[affIdx]}”</span>
+          </p>
+        </div>
+
+        {today ? (
+          <div className="card pad-l rise d2" style={{ marginBottom: 16 }}>
+            <div className="row between" style={{ marginBottom: 6 }}>
+              <span className="kicker">Today’s check-in</span>
+              <button className="chip" style={{ padding: '7px 13px', fontSize: 13 }} onClick={() => setCheckin(true)}>
+                <Icon.plus size={15} /> Again
+              </button>
+            </div>
+            <div className="row" style={{ gap: 14, alignItems: 'center' }}>
+              <span style={{ width: 52, height: 52, borderRadius: 16, display: 'grid', placeItems: 'center',
+                background: moodOf(today.score).color + '33' }}>
+                <MoodFace score={today.score} size={32} color={moodOf(today.score).color} />
+              </span>
+              <div className="col" style={{ gap: 2 }}>
+                <span style={{ fontWeight: 600, fontSize: 18 }}>Feeling {moodOf(today.score).label.toLowerCase()}</span>
+                {today.triggers?.length
+                  ? <span className="muted" style={{ fontSize: 13.5 }}>{today.triggers.slice(0, 3).join(' · ')}</span>
+                  : <span className="muted" style={{ fontSize: 13.5 }}>logged {relTime(today.ts)}</span>}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <button className="card pad-l rise d2 tap full" onClick={() => setCheckin(true)}
+            style={{ marginBottom: 16, textAlign: 'left', display: 'block' }}>
+            <span className="kicker">A gentle check-in</span>
+            <div className="row between" style={{ marginTop: 10, alignItems: 'flex-end' }}>
+              <span className="display" style={{ fontSize: 23, maxWidth: 220 }}>How are you feeling right now?</span>
+              <span style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--teal)', color: '#fff', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <Icon.plus size={22} />
+              </span>
+            </div>
+            <div className="row gap-s" style={{ marginTop: 16 }}>
+              {MOODS.slice().reverse().map(m =>
+                <span key={m.score} style={{ flex: 1, height: 6, borderRadius: 99, background: m.color, opacity: .55 }} />)}
+            </div>
+          </button>
+        )}
+
+        <div className="glass pad-l rise d3" style={{ marginBottom: 16 }}>
+          <div className="row" style={{ gap: 8, marginBottom: 10, color: 'var(--teal)' }}>
+            <Icon.spark size={18} /><span className="kicker" style={{ color: 'var(--teal)' }}>A note for you</span>
+          </div>
+          <p className="lead" style={{ fontSize: 17.5, lineHeight: 1.5 }}>{reflection}</p>
+          <button className="btn btn-ghost" style={{ marginTop: 16, padding: '12px 18px', fontSize: 15 }}
+            onClick={() => go('companion')}>
+            <Icon.chat size={17} /> Talk it through with Sereno
+          </button>
+        </div>
+
+        <div className="row between" style={{ margin: '24px 2px 12px' }}>
+          <span className="kicker" style={{ color: 'var(--ink)' }}>Quick reset</span>
+          <span className="muted" style={{ fontSize: 13 }}>60 seconds is enough</span>
+        </div>
+        <div className="row gap-m" style={{ marginBottom: 8 }}>
+          <QuickTile color="var(--sage)" icon="wind" label="Breathe" sub="3 min" onClick={() => go('calm', 'breathe')} />
+          <QuickTile color="var(--lav)" icon="anchor" label="Ground" sub="5–4–3–2–1" onClick={() => go('calm', 'ground')} />
+          <QuickTile color="var(--peach)" icon="book" label="Reflect" sub="Journal" onClick={() => go('journal')} />
+        </div>
+
+        <div className="row between" style={{ margin: '24px 2px 12px' }}>
+          <span className="kicker" style={{ color: 'var(--ink)' }}>Recommended for you</span>
+        </div>
+        <button className="tap full" onClick={() => go('calm', reco.sub)} style={{ textAlign: 'left' }}>
+          <div className="card" style={{ overflow: 'hidden', display: 'flex', alignItems: 'stretch' }}>
+            <div style={{ width: 116, background: reco.grad, position: 'relative', flexShrink: 0, display: 'grid', placeItems: 'center', color: '#fff' }}>
+              {React.createElement(Icon[reco.icon], { size: 34 })}
+            </div>
+            <div className="pad col" style={{ gap: 4, justifyContent: 'center' }}>
+              <span className="muted" style={{ fontSize: 12.5 }}>{reco.tag}</span>
+              <span className="display" style={{ fontSize: 20 }}>{reco.title}</span>
+              <span className="muted" style={{ fontSize: 13.5 }}>{reco.time} · tap to begin</span>
+            </div>
+          </div>
+        </button>
+
+        {streak > 0 && (
+          <div className="row gap-m" style={{ marginTop: 16 }}>
+            <div className="glass pad row" style={{ gap: 12, flex: 1, alignItems: 'center' }}>
+              <span style={{ color: 'var(--clay)' }}><Icon.flame size={26} /></span>
+              <div className="col">
+                <span style={{ fontWeight: 700, fontSize: 20 }}>{streak} day{streak > 1 ? 's' : ''}</span>
+                <span className="muted" style={{ fontSize: 12.5 }}>showing up for yourself</span>
+              </div>
+            </div>
+            <button className="glass pad row tap" onClick={() => go('me', 'insights')} style={{ gap: 12, flex: 1, alignItems: 'center' }}>
+              <span style={{ color: 'var(--teal)' }}><Icon.chart size={26} /></span>
+              <div className="col" style={{ textAlign: 'left' }}>
+                <span style={{ fontWeight: 700, fontSize: 20 }}>{moods.length}</span>
+                <span className="muted" style={{ fontSize: 12.5 }}>moods tracked</span>
+              </div>
+            </button>
+          </div>
+        )}
+      </div>
+
+      <Sheet open={checkin} onClose={() => setCheckin(false)}>
+        <MoodCheckIn onDone={() => setCheckin(false)} go={go} />
+      </Sheet>
+    </div>
+  );
+}
+
+function QuickTile({ color, icon, label, sub, onClick }) {
+  const I = Icon[icon];
+  return (
+    <button className="card tap" onClick={onClick} style={{ flex: 1, padding: '16px 12px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 9 }}>
+      <span style={{ width: 46, height: 46, borderRadius: 14, background: color + '2e', color: 'var(--ink)', display: 'grid', placeItems: 'center' }}>
+        <I size={23} />
+      </span>
+      <span className="col" style={{ gap: 1 }}>
+        <span style={{ fontWeight: 600, fontSize: 14.5 }}>{label}</span>
+        <span className="muted" style={{ fontSize: 11.5 }}>{sub}</span>
+      </span>
+    </button>
+  );
+}
+
+function MoodCheckIn({ onDone, go }) {
+  const [, store] = useSereno();
+  const state = store.get();
+  const [phase, setPhase] = useState('mood');
+  const [score, setScore] = useState(null);
+  const [triggers, setTriggers] = useState([]);
+  const [note, setNote] = useState('');
+  const suggested = state.profile.focus?.length ? state.profile.focus : TRIGGERS.slice(0, 6);
+  const pool = Array.from(new Set([...(suggested || []), ...TRIGGERS]));
+
+  const toggle = (t) => setTriggers(s => s.includes(t) ? s.filter(x => x !== t) : [...s, t]);
+
+  const save = () => {
+    window.SerenoSync.addMood({ score, label: moodOf(score).label, triggers, note });
+    setPhase('done');
+  };
+
+  if (phase === 'done') {
+    const reco = recommendActivity(state.profile, { score });
+    return (
+      <div style={{ textAlign: 'center', padding: '8px 4px 4px' }}>
+        <BreathingLotus size={92} />
+        <h3 className="display" style={{ fontSize: 26, marginTop: 6 }}>Thank you for checking in.</h3>
+        <p className="lead" style={{ fontSize: 16.5, margin: '10px auto 22px', maxWidth: 300 }}>
+          {score >= 4 ? 'Lovely to hear. Let’s keep that steadiness going.'
+            : score === 3 ? 'A neutral day is still a day you showed up. That counts.'
+              : 'Thank you for being honest. Let’s soften the next few minutes together.'}
+        </p>
+        <button className="btn btn-teal btn-block btn-lg" onClick={() => { onDone(); go('calm', reco.sub); }}>
+          {React.createElement(Icon[reco.icon], { size: 18 })} {reco.title}
+        </button>
+        <button className="btn btn-ghost btn-block" style={{ marginTop: 10 }} onClick={onDone}>Maybe later</button>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ paddingBottom: 4 }}>
+      {phase === 'mood' && (
+        <>
+          <h3 className="display" style={{ fontSize: 27, marginBottom: 4 }}>How are you, really?</h3>
+          <p className="muted" style={{ marginBottom: 22 }}>There’s no right answer. Just notice.</p>
+          <div className="row between" style={{ gap: 6 }}>
+            {MOODS.slice().reverse().map(m => (
+              <button key={m.score} className="tap" onClick={() => { setScore(m.score); setPhase('why'); }}
+                style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: '14px 4px', borderRadius: 18, background: 'var(--paper)', border: '1px solid var(--line)' }}>
+                <span style={{ width: 50, height: 50, borderRadius: '50%', background: m.color + '33', display: 'grid', placeItems: 'center' }}>
+                  <MoodFace score={m.score} size={30} color={m.color} />
+                </span>
+                <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--ink-soft)' }}>{m.label}</span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
+      {phase === 'why' && (
+        <>
+          <button className="chip" onClick={() => setPhase('mood')} style={{ padding: '8px 14px', marginBottom: 16 }}><Icon.back size={16} /> Back</button>
+          <h3 className="display" style={{ fontSize: 26, marginBottom: 4 }}>What’s behind it?</h3>
+          <p className="muted" style={{ marginBottom: 20 }}>Optional — name what you can. Naming it helps.</p>
+          <div className="row wrap gap-s" style={{ marginBottom: 8 }}>
+            {pool.map(t =>
+              <button key={t} className="chip" aria-pressed={triggers.includes(t)} onClick={() => toggle(t)}>{t}</button>)}
+          </div>
+          <button className="btn btn-primary btn-block btn-lg" style={{ marginTop: 22 }} onClick={() => setPhase('note')}>Continue</button>
+        </>
+      )}
+
+      {phase === 'note' && (
+        <>
+          <button className="chip" onClick={() => setPhase('why')} style={{ padding: '8px 14px', marginBottom: 16 }}><Icon.back size={16} /> Back</button>
+          <h3 className="display" style={{ fontSize: 26, marginBottom: 4 }}>Anything you want to put down?</h3>
+          <p className="muted" style={{ marginBottom: 18 }}>A line, a worry, a small win. Just for you.</p>
+          <textarea className="field" rows={4} placeholder="Today felt…" value={note} onChange={e => setNote(e.target.value)} autoFocus />
+          <button className="btn btn-teal btn-block btn-lg" style={{ marginTop: 18 }} onClick={save}>
+            <Icon.heart size={18} /> Save check-in
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
+function moodOf(score) { return MOODS.find(m => m.score === score) || MOODS[2]; }
+
+function recommendActivity(profile, today) {
+  const low = today && today.score <= 2;
+  const coping = profile.coping || '';
+  if (low || coping.includes('Breathing'))
+    return { sub: 'breathe', icon: 'wind', title: '4–7–8 Calming Breath', tag: 'Breathwork', time: '3 min', grad: 'linear-gradient(150deg,#9CC4B7,#2E6E78)' };
+  if (coping.includes('Talking'))
+    return { sub: 'companion', icon: 'chat', title: 'Talk with Sereno', tag: 'Companion', time: 'A few minutes', grad: 'linear-gradient(150deg,#B7A6CC,#7C6BA0)' };
+  if (coping.includes('Writing'))
+    return { sub: 'journal', icon: 'book', title: 'Evening Reflection', tag: 'Journal', time: '5 min', grad: 'linear-gradient(150deg,#E9AE90,#D98A6B)' };
+  if (coping.includes('Moving'))
+    return { sub: 'ground', icon: 'anchor', title: '5-4-3-2-1 Grounding', tag: 'Grounding', time: '4 min', grad: 'linear-gradient(150deg,#DAB76C,#C99B4A)' };
+  return { sub: 'meditate', icon: 'leaf', title: 'Exam-Day Calm', tag: 'Meditation', time: '6 min', grad: 'linear-gradient(150deg,#9CC4B7,#6FA796)' };
+}
+
+function buildReflection(profile, moods) {
+  const name = profile.name || 'you';
+  const recent = moods.slice(0, 5);
+  if (!recent.length) {
+    return `Welcome, ${name}. There’s no pressure here. When you’re ready, a small check-in is a kind way to begin — even on the heavy days, especially on the heavy days.`;
+  }
+  const avg = recent.reduce((s, m) => s + m.score, 0) / recent.length;
+  const trig = window.SerenoStore.derive.topTriggers(moods)[0]?.[0];
+  if (avg >= 4)
+    return `You’ve been carrying a steady, lighter energy lately, ${name}. Notice what’s been helping — and let yourself enjoy it without waiting for the other shoe to drop. You’re doing well.`;
+  if (avg >= 3)
+    return `The last few days have been a mix, ${name}${trig ? `, with ${trig.toLowerCase()} surfacing often` : ''}. That’s a very human way to move through exam season. Be as patient with yourself as you’d be with a friend.`;
+  return `It’s been a heavier stretch, ${name}${trig ? `\u2014${trig.toLowerCase()} keeps coming up` : ''}. Please know this is a season, not a verdict on you. Let’s take the next few minutes gently, one breath at a time.`;
+}
+
+Object.assign(window, { Home, MoodCheckIn, moodOf, recommendActivity, buildReflection, QuickTile });
+
+/* ===== calm.jsx ===== */
+/* Calm — relaxation activities + interactive players */
+const ACTIVITIES = [
+  { id: 'breathe', icon: 'wind', title: '4–7–8 Calming Breath', sub: 'Slow the racing mind', time: '3 min', grad: 'linear-gradient(150deg,#9CC4B7,#2E6E78)', tag: 'Breathwork' },
+  { id: 'ground', icon: 'anchor', title: '5-4-3-2-1 Grounding', sub: 'Come back to right now', time: '4 min', grad: 'linear-gradient(150deg,#B7A6CC,#7C6BA0)', tag: 'Anxiety' },
+  { id: 'meditate', icon: 'leaf', title: 'Exam-Day Calm', sub: 'Steady your nerves', time: '6 min', grad: 'linear-gradient(150deg,#E9AE90,#D98A6B)', tag: 'Meditation' },
+  { id: 'focus', icon: 'target', title: 'Focus Reset', sub: 'Clear the mental clutter', time: '2 min', grad: 'linear-gradient(150deg,#DAB76C,#C99B4A)', tag: 'Concentration' },
+];
+
+function Calm({ sub, setSub, go }) {
+  if (sub === 'breathe') return <BreathPlayer onExit={() => setSub(null)} />;
+  if (sub === 'ground') return <GroundPlayer onExit={() => setSub(null)} />;
+  if (sub === 'meditate') return <MeditatePlayer activity={ACTIVITIES[2]} onExit={() => setSub(null)} />;
+  if (sub === 'focus') return <MeditatePlayer activity={ACTIVITIES[3]} onExit={() => setSub(null)} />;
+  if (sub === 'companion') { go('companion'); return null; }
+
+  return (
+    <div className="view">
+      <div className="scene scene--calm" />
+      <div className="view-pad" style={{ paddingTop: 10 }}>
+        <div className="rise" style={{ marginBottom: 6 }}>
+          <span className="kicker">Calm space</span>
+          <h1 className="display" style={{ fontSize: 32, marginTop: 8 }}>A few quiet minutes,<br />whenever you need them.</h1>
+        </div>
+        <p className="lead rise d1" style={{ marginBottom: 24 }}>Short, science-backed resets for stress, panic before a paper, or a mind that won’t switch off.</p>
+
+        <div className="col gap-l">
+          {ACTIVITIES.map((a, i) => (
+            <button key={a.id} className={`card tap full rise d${i + 1}`} onClick={() => setSub(a.id)}
+              style={{ overflow: 'hidden', display: 'flex', alignItems: 'stretch', textAlign: 'left' }}>
+              <div style={{ width: 96, background: a.grad, display: 'grid', placeItems: 'center', color: '#fff', flexShrink: 0 }}>
+                {React.createElement(Icon[a.icon], { size: 30 })}
+              </div>
+              <div className="pad col" style={{ gap: 3, justifyContent: 'center', flex: 1 }}>
+                <span className="muted" style={{ fontSize: 12 }}>{a.tag} · {a.time}</span>
+                <span className="display" style={{ fontSize: 20 }}>{a.title}</span>
+                <span className="muted" style={{ fontSize: 13.5 }}>{a.sub}</span>
+              </div>
+              <div className="row center" style={{ paddingRight: 16, color: 'var(--teal)' }}>
+                <span style={{ width: 38, height: 38, borderRadius: '50%', background: 'var(--sand-1)', display: 'grid', placeItems: 'center' }}>
+                  <Icon.chevR size={18} />
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div className="glass pad-l rise d5" style={{ marginTop: 22, textAlign: 'center' }}>
+          <Icon.spark size={22} />
+          <p className="lead" style={{ fontSize: 16.5, marginTop: 8 }}>
+            Even one slow breath tells your nervous system: <span className="serif-it">you are safe right now.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Breathing player ---------------- */
+function BreathPlayer({ onExit }) {
+  const PHASES = [
+    { label: 'Breathe in', dur: 4, scale: 1, color: 'var(--sage)' },
+    { label: 'Hold', dur: 7, scale: 1, color: 'var(--teal)' },
+    { label: 'Breathe out', dur: 8, scale: .55, color: 'var(--lav)' },
+  ];
+  const TOTAL_CYCLES = 4;
+  const [running, setRunning] = useState(true);
+  const [phase, setPhase] = useState(0);
+  const [cycle, setCycle] = useState(1);
+  const [count, setCount] = useState(4);
+  const tick = useRef();
+
+  useEffect(() => {
+    if (!running) return;
+    setCount(PHASES[phase].dur);
+    let remaining = PHASES[phase].dur;
+    tick.current = setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        clearInterval(tick.current);
+        const nextPhase = (phase + 1) % PHASES.length;
+        if (nextPhase === 0) {
+          if (cycle >= TOTAL_CYCLES) { setRunning(false); setPhase(3); return; }
+          setCycle(c => c + 1);
+        }
+        setPhase(nextPhase);
+      } else setCount(remaining);
+    }, 1000);
+    return () => clearInterval(tick.current);
+  }, [phase, running]);
+
+  const done = phase === 3;
+  const cur = PHASES[phase] || PHASES[0];
+  const scale = done ? .8 : (phase === 0 ? 1.15 : phase === 1 ? 1.15 : .55);
+
+  return (
+    <PlayerShell onExit={onExit} title="4–7–8 Breath" scene="scene--calm">
+      <div className="col center" style={{ flex: 1, gap: 30, textAlign: 'center' }}>
+        {!done ? (
+          <>
+            <div className="col center" style={{ gap: 6 }}>
+              <span className="kicker">Cycle {cycle} of {TOTAL_CYCLES}</span>
+            </div>
+            <div style={{ position: 'relative', width: 260, height: 260, display: 'grid', placeItems: 'center' }}>
+              {[0, 1, 2].map(r => (
+                <div key={r} style={{
+                  position: 'absolute', width: 240 - r * 0, height: 240, borderRadius: '50%',
+                  border: '1px solid rgba(46,110,120,.18)', transition: `transform ${cur.dur}s ease-in-out`,
+                  transform: `scale(${scale - r * .14})`
+                }} />
+              ))}
+              <div style={{
+                width: 200, height: 200, borderRadius: '50%',
+                background: `radial-gradient(circle at 35% 30%, ${'rgba(255,255,255,.7)'}, transparent 60%), ${cur.color}`,
+                transition: `transform ${cur.dur}s ease-in-out, background 1s ease`,
+                transform: `scale(${scale})`, boxShadow: '0 20px 60px rgba(46,110,120,.3)',
+                display: 'grid', placeItems: 'center', color: '#fff'
+              }}>
+                <div className="col center">
+                  <span style={{ fontFamily: 'var(--serif)', fontSize: 30 }}>{cur.label}</span>
+                  <span style={{ fontSize: 52, fontWeight: 300, fontVariantNumeric: 'tabular-nums' }}>{count}</span>
+                </div>
+              </div>
+            </div>
+            <p className="muted" style={{ maxWidth: 280, fontSize: 15 }}>
+              Follow the circle. In through your nose, out slowly through your mouth.
+            </p>
+            <button className="btn btn-ghost" onClick={() => setRunning(r => !r)} style={{ minWidth: 140 }}>
+              {running ? 'Pause' : 'Resume'}
+            </button>
+          </>
+        ) : (
+          <div className="rise col center" style={{ gap: 18 }}>
+            <BreathingLotus size={130} />
+            <h2 className="display" style={{ fontSize: 30 }}>Notice the difference.</h2>
+            <p className="lead" style={{ maxWidth: 300 }}>Your heart rate has settled a little. Carry this slower rhythm with you into the next thing.</p>
+            <button className="btn btn-teal btn-lg" onClick={onExit} style={{ minWidth: 180 }}>I feel calmer</button>
+            <button className="btn btn-ghost" onClick={() => { setCycle(1); setPhase(0); setRunning(true); }}>Go again</button>
+          </div>
+        )}
+      </div>
+    </PlayerShell>
+  );
+}
+
+/* ---------------- Grounding 5-4-3-2-1 ---------------- */
+function GroundPlayer({ onExit }) {
+  const STEPS = [
+    { n: 5, sense: 'see', verb: 'you can see', color: 'var(--sage)', icon: 'sun' },
+    { n: 4, sense: 'feel', verb: 'you can touch or feel', color: 'var(--teal)', icon: 'leaf' },
+    { n: 3, sense: 'hear', verb: 'you can hear', color: 'var(--lav)', icon: 'wind' },
+    { n: 2, sense: 'smell', verb: 'you can smell', color: 'var(--peach)', icon: 'spark' },
+    { n: 1, sense: 'taste', verb: 'you can taste', color: 'var(--gold)', icon: 'heart' },
+  ];
+  const [i, setI] = useState(-1);
+  if (i === -1) {
+    return (
+      <PlayerShell onExit={onExit} title="Grounding" scene="scene--calm">
+        <div className="col center" style={{ flex: 1, gap: 22, textAlign: 'center' }}>
+          <span style={{ color: 'var(--lav)' }}><Icon.anchor size={64} /></span>
+          <h2 className="display" style={{ fontSize: 30, maxWidth: 320 }}>When the mind spirals,<br />come back to your senses.</h2>
+          <p className="lead" style={{ maxWidth: 300 }}>We’ll move through five senses together. There are no wrong answers — just notice, slowly.</p>
+          <button className="btn btn-teal btn-lg" onClick={() => setI(0)} style={{ minWidth: 180 }}>Begin grounding</button>
+        </div>
+      </PlayerShell>
+    );
+  }
+  if (i >= STEPS.length) {
+    return (
+      <PlayerShell onExit={onExit} title="Grounding" scene="scene--calm">
+        <div className="col center rise" style={{ flex: 1, gap: 18, textAlign: 'center' }}>
+          <BreathingLotus size={120} />
+          <h2 className="display" style={{ fontSize: 30 }}>You’re here. You’re present.</h2>
+          <p className="lead" style={{ maxWidth: 300 }}>Notice that the spiral has loosened, even a little. That space is yours to keep.</p>
+          <button className="btn btn-teal btn-lg" onClick={onExit} style={{ minWidth: 180 }}>Done</button>
+          <button className="btn btn-ghost" onClick={() => setI(0)}>Once more</button>
+        </div>
+      </PlayerShell>
+    );
+  }
+  const s = STEPS[i];
+  return (
+    <PlayerShell onExit={onExit} title="Grounding" scene="scene--calm">
+      <div className="col center" style={{ flex: 1, gap: 26, textAlign: 'center' }} key={i}>
+        <div className="dots">{STEPS.map((_, k) => <i key={k} data-on={k <= i} />)}</div>
+        <div className="rise" style={{
+          width: 150, height: 150, borderRadius: '50%', display: 'grid', placeItems: 'center',
+          background: s.color + '2e', color: 'var(--ink)'
+        }}>
+          <span style={{ fontFamily: 'var(--serif)', fontSize: 76, color: s.color, fontWeight: 500 }}>{s.n}</span>
+        </div>
+        <div className="rise d1">
+          <h2 className="display" style={{ fontSize: 30 }}>Name {s.n} thing{s.n > 1 ? 's' : ''}</h2>
+          <p className="lead" style={{ fontSize: 20, marginTop: 4 }}>{s.verb}</p>
+        </div>
+        <p className="muted rise d2" style={{ maxWidth: 280 }}>Take your time. Say them in your head, or out loud.</p>
+        <button className="btn btn-primary btn-lg rise d3" onClick={() => setI(i + 1)} style={{ minWidth: 180 }}>
+          {i < STEPS.length - 1 ? 'Next sense' : 'Finish'} <Icon.chevR size={18} />
+        </button>
+      </div>
+    </PlayerShell>
+  );
+}
+
+/* ---------------- Meditation / focus timer ---------------- */
+function MeditatePlayer({ activity, onExit }) {
+  const DURS = activity.id === 'focus' ? [1, 2, 5] : [3, 6, 10];
+  const [mins, setMins] = useState(DURS[1]);
+  const [started, setStarted] = useState(false);
+  const [left, setLeft] = useState(mins * 60);
+  const [running, setRunning] = useState(true);
+
+  useEffect(() => { if (!started) setLeft(mins * 60); }, [mins, started]);
+  useEffect(() => {
+    if (!started || !running) return;
+    const id = setInterval(() => setLeft(l => {
+      if (l <= 1) { clearInterval(id); setRunning(false); return 0; }
+      return l - 1;
+    }), 1000);
+    return () => clearInterval(id);
+  }, [started, running]);
+
+  const total = mins * 60;
+  const pct = started ? 1 - left / total : 0;
+  const mm = String(Math.floor(left / 60)).padStart(1, '0');
+  const ss = String(left % 60).padStart(2, '0');
+  const done = started && left === 0;
+
+  const SCRIPT = activity.id === 'focus'
+    ? ['Sit tall. Let your shoulders drop away from your ears.', 'Picture the next task as a single, small step — nothing beyond it.', 'When a worry arrives, label it “thinking,” and return to your breath.', 'You don’t need to focus on everything. Only this. Only now.']
+    : ['Let the chair or floor hold your full weight.', 'Breathe in for four… and out for six. Slower than usual.', 'The exam is one moment in a long life. You are allowed to be calm before it.', 'Whatever the result, the person breathing right now is already enough.'];
+  const [line, setLine] = useState(0);
+  useEffect(() => {
+    if (!started || done) return;
+    const id = setInterval(() => setLine(l => (l + 1) % SCRIPT.length), 9000);
+    return () => clearInterval(id);
+  }, [started, done]);
+
+  if (!started) {
+    return (
+      <PlayerShell onExit={onExit} title={activity.title} scene="scene--calm">
+        <div className="col center" style={{ flex: 1, gap: 24, textAlign: 'center' }}>
+          <div style={{ width: 130, height: 130, borderRadius: '50%', background: activity.grad, display: 'grid', placeItems: 'center', color: '#fff', boxShadow: 'var(--shadow-2)' }}>
+            {React.createElement(Icon[activity.icon], { size: 48 })}
+          </div>
+          <h2 className="display" style={{ fontSize: 30, maxWidth: 300 }}>{activity.title}</h2>
+          <p className="lead" style={{ maxWidth: 300 }}>{activity.sub}. Find a position where you won’t need to move for a few minutes.</p>
+          <div className="col" style={{ gap: 10, width: '100%', maxWidth: 280 }}>
+            <span className="kicker">Choose a length</span>
+            <div className="seg">
+              {DURS.map(d => <button key={d} aria-pressed={mins === d} onClick={() => setMins(d)}>{d} min</button>)}
+            </div>
+          </div>
+          <button className="btn btn-teal btn-lg" onClick={() => { setLeft(mins * 60); setStarted(true); setRunning(true); }} style={{ minWidth: 180 }}>Begin</button>
+        </div>
+      </PlayerShell>
+    );
+  }
+
+  return (
+    <PlayerShell onExit={onExit} title={activity.title} scene="scene--calm">
+      <div className="col center" style={{ flex: 1, gap: 28, textAlign: 'center' }}>
+        {!done ? (
+          <>
+            <div style={{ position: 'relative', width: 240, height: 240 }}>
+              <svg width="240" height="240" style={{ transform: 'rotate(-90deg)' }}>
+                <circle cx="120" cy="120" r="108" fill="none" stroke="rgba(46,110,120,.12)" strokeWidth="6" />
+                <circle cx="120" cy="120" r="108" fill="none" stroke="var(--teal)" strokeWidth="6" strokeLinecap="round"
+                  strokeDasharray={2 * Math.PI * 108} strokeDashoffset={2 * Math.PI * 108 * (1 - pct)}
+                  style={{ transition: 'stroke-dashoffset 1s linear' }} />
+              </svg>
+              <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>
+                <BreathingLotus size={150} running={running} />
+              </div>
+            </div>
+            <span style={{ fontSize: 44, fontWeight: 300, fontVariantNumeric: 'tabular-nums', letterSpacing: '.02em' }}>{mm}:{ss}</span>
+            <p className="lead" key={line} style={{ maxWidth: 310, minHeight: 56, fontStyle: 'italic', animation: 'fadein 1s ease' }}>{SCRIPT[line]}</p>
+            <button className="btn btn-ghost" onClick={() => setRunning(r => !r)} style={{ minWidth: 140 }}>{running ? 'Pause' : 'Resume'}</button>
+          </>
+        ) : (
+          <div className="rise col center" style={{ gap: 18 }}>
+            <BreathingLotus size={130} />
+            <h2 className="display" style={{ fontSize: 30 }}>Gently, come back.</h2>
+            <p className="lead" style={{ maxWidth: 300 }}>Wiggle your fingers, open your eyes. You gave yourself {mins} minutes of peace — that matters.</p>
+            <button className="btn btn-teal btn-lg" onClick={onExit} style={{ minWidth: 180 }}>Return</button>
+          </div>
+        )}
+      </div>
+    </PlayerShell>
+  );
+}
+
+/* shared full-screen player chrome */
+function PlayerShell({ onExit, title, scene, children }) {
+  return (
+    <div className="view">
+      <div className={`scene ${scene}`} />
+      <div className="view-pad" style={{ paddingTop: 8, minHeight: '100%', display: 'flex', flexDirection: 'column' }}>
+        <div className="row between" style={{ padding: '4px 0 10px' }}>
+          <button className="chip" onClick={onExit} style={{ padding: 10, width: 42, justifyContent: 'center' }}><Icon.close size={18} /></button>
+          <span style={{ fontWeight: 600, fontSize: 14.5, color: 'var(--ink-soft)' }}>{title}</span>
+          <div style={{ width: 42 }} />
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { Calm, BreathPlayer, GroundPlayer, MeditatePlayer, PlayerShell, ACTIVITIES });
+
+/* ===== companion.jsx ===== */
+/* Companion — Claude-backed chat, personalized to the student's profile + moods */
+const CRISIS_RE = /(kill myself|end my life|suicid|don'?t want to live|want to die|hurt myself|self.?harm|no reason to live|better off dead)/i;
+
+function Companion({ go }) {
+  const [state, store] = useSereno();
+  const { profile, moods, chats } = state;
+  const [input, setInput] = useState('');
+  const [typing, setTyping] = useState(false);
+  const [crisis, setCrisis] = useState(false);
+  const scrollRef = useRef();
+  const taRef = useRef();
+
+  const empty = chats.length === 0;
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [chats, typing]);
+
+  const STARTERS = [
+    'I’m panicking about my exam',
+    'I can’t focus today',
+    'I feel like I’m falling behind',
+    'I did badly on a mock test',
+  ];
+
+  async function send(text) {
+    const msg = (text ?? input).trim();
+    if (!msg || typing) return;
+    setInput('');
+    if (taRef.current) taRef.current.style.height = 'auto';
+    if (CRISIS_RE.test(msg)) setCrisis(true);
+    setTyping(true);
+
+    // Goes through the PHP backend so the AI key stays server-side.
+    // sendChat appends BOTH the user message and the assistant reply.
+    const out = await window.SerenoSync.sendChat(msg);
+    if (out.crisis) setCrisis(true);
+    setTyping(false);
+  }
+
+  return (
+    <div className="view" style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <div className="scene scene--calm" />
+
+      {/* header */}
+      <div className="row between" style={{ position: 'relative', zIndex: 3, padding: '6px 20px 12px' }}>
+        <div className="row" style={{ gap: 11, alignItems: 'center' }}>
+          <div style={{ position: 'relative' }}>
+            <img src="assets/sereno-mark.png" width={40} alt="" style={{ height: 'auto' }} />
+            <span style={{ position: 'absolute', right: -1, bottom: 0, width: 11, height: 11, borderRadius: '50%', background: '#7FB89E', border: '2px solid var(--sand-0)' }} />
+          </div>
+          <div className="col" style={{ gap: 0 }}>
+            <span className="wordmark" style={{ fontSize: 19 }}>Sereno</span>
+            <span className="muted" style={{ fontSize: 12 }}>Always here · private</span>
+          </div>
+        </div>
+        {chats.length > 0 && (
+          <button className="chip" style={{ padding: '8px 12px', fontSize: 12.5 }} onClick={() => { window.SerenoSync.clearChat(); setCrisis(false); }}>New chat</button>
+        )}
+      </div>
+
+      {crisis && <CrisisBanner go={go} onClose={() => setCrisis(false)} />}
+
+      {/* messages */}
+      <div ref={scrollRef} className="view" style={{ flex: 1, padding: '4px 18px 8px' }}>
+        {empty ? (
+          <div className="col center rise" style={{ height: '100%', textAlign: 'center', gap: 16, paddingBottom: 20 }}>
+            <BreathingLotus size={96} />
+            <h2 className="display" style={{ fontSize: 27, maxWidth: 300 }}>
+              {profile.name ? `Hi ${profile.name}.` : 'Hi there.'} I’m really glad you’re here.
+            </h2>
+            <p className="lead" style={{ maxWidth: 290, fontSize: 16.5 }}>
+              Talk to me like a friend. Whatever’s on your mind about {profile.exam || 'your studies'} — no judgement, ever.
+            </p>
+            <div className="col gap-s full" style={{ maxWidth: 320, marginTop: 6 }}>
+              {STARTERS.map(s =>
+                <button key={s} className="chip full" style={{ justifyContent: 'flex-start', padding: '13px 16px', fontSize: 14.5 }}
+                  onClick={() => send(s)}>{s}</button>)}
+            </div>
+          </div>
+        ) : (
+          <div className="col" style={{ gap: 12, paddingBottom: 8 }}>
+            {chats.map(m => <Bubble key={m.id} role={m.role} text={m.content} />)}
+            {typing && <TypingBubble />}
+          </div>
+        )}
+      </div>
+
+      {/* composer */}
+      <div style={{ position: 'relative', zIndex: 3, padding: '8px 16px calc(118px + env(safe-area-inset-bottom))' }}>
+        <div className="row" style={{ gap: 9, alignItems: 'flex-end', background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 26, padding: '7px 7px 7px 16px', boxShadow: 'var(--shadow-1)' }}>
+          <textarea ref={taRef} className="grow" rows={1} value={input} placeholder="Tell me what’s on your mind…"
+            onChange={e => { setInput(e.target.value); e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 110) + 'px'; }}
+            onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
+            style={{ border: 'none', outline: 'none', resize: 'none', background: 'transparent', fontSize: 16, lineHeight: 1.4, padding: '8px 0', maxHeight: 110 }} />
+          <button onClick={() => send()} disabled={!input.trim() || typing} style={{
+            width: 42, height: 42, borderRadius: '50%', flexShrink: 0, display: 'grid', placeItems: 'center',
+            background: input.trim() ? 'var(--teal)' : 'var(--sand-2)', color: '#fff', transition: 'background .2s'
+          }}><Icon.send size={20} /></button>
+        </div>
+        <p className="muted" style={{ textAlign: 'center', fontSize: 11, marginTop: 8 }}>
+          Sereno is a supportive companion, not a substitute for professional care.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function Bubble({ role, text }) {
+  const me = role === 'user';
+  return (
+    <div className="rise" style={{ display: 'flex', justifyContent: me ? 'flex-end' : 'flex-start' }}>
+      <div style={{
+        maxWidth: '82%', padding: '12px 16px', fontSize: 15.5, lineHeight: 1.5,
+        borderRadius: me ? '20px 20px 6px 20px' : '20px 20px 20px 6px',
+        background: me ? 'var(--ink)' : 'var(--paper)',
+        color: me ? 'var(--sand-0)' : 'var(--ink)',
+        border: me ? 'none' : '1px solid var(--line)',
+        boxShadow: me ? '0 6px 16px rgba(22,58,64,.18)' : 'var(--shadow-1)',
+        whiteSpace: 'pre-wrap'
+      }}>{text}</div>
+    </div>
+  );
+}
+
+function TypingBubble() {
+  return (
+    <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
+      <div style={{ padding: '14px 18px', borderRadius: '20px 20px 20px 6px', background: 'var(--paper)', border: '1px solid var(--line)', display: 'flex', gap: 5 }}>
+        {[0, 1, 2].map(i => <span key={i} style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--teal)', animation: `bob 1.2s ${i * .15}s ease-in-out infinite` }} />)}
+        <style>{`@keyframes bob{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}`}</style>
+      </div>
+    </div>
+  );
+}
+
+function CrisisBanner({ go, onClose }) {
+  return (
+    <div style={{ position: 'relative', zIndex: 3, margin: '0 16px 8px', padding: 16, borderRadius: 20, background: 'linear-gradient(150deg,#E2A0A0,#D98A6B)', color: '#fff', boxShadow: 'var(--shadow-2)' }}>
+      <div className="row between" style={{ alignItems: 'flex-start' }}>
+        <div className="row" style={{ gap: 10 }}>
+          <Icon.shield size={22} />
+          <div className="col" style={{ gap: 4 }}>
+            <strong style={{ fontSize: 15.5 }}>You don’t have to carry this alone.</strong>
+            <span style={{ fontSize: 13.5, opacity: .95, lineHeight: 1.45 }}>If you’re in crisis, please reach a real person now. They want to help.</span>
+          </div>
+        </div>
+        <button onClick={onClose} style={{ color: '#fff', opacity: .8 }}><Icon.close size={18} /></button>
+      </div>
+      <div className="row gap-s" style={{ marginTop: 12 }}>
+        <a href="tel:14416" className="btn" style={{ flex: 1, background: '#fff', color: 'var(--clay)', padding: '12px', fontSize: 14.5 }}><Icon.phone size={17} /> Call 14416</a>
+        <button className="btn" onClick={() => go('me', 'emergency')} style={{ flex: 1, background: 'rgba(255,255,255,.22)', color: '#fff', padding: '12px', fontSize: 14.5 }}>More lines</button>
+      </div>
+    </div>
+  );
+}
+
+Object.assign(window, { Companion });
+
+/* ===== journal.jsx ===== */
+/* Journal — guided reflection + entries */
+const PROMPTS = [
+  'What is one thing that went better than expected today?',
+  'Name the worry that’s loudest right now. Is it certain, or is it a “what if”?',
+  'What would you say to a friend who felt exactly how you feel?',
+  'What is one thing you studied today — however small — that you understand a little better now?',
+  'Where in your body are you holding tension? Can you soften it as you write?',
+  'If today was hard, what got you through it anyway?',
+  'What is something true about you that no exam result can change?',
+  'What do you need more of this week — rest, support, or kindness toward yourself?',
+];
+
+function Journal({ go }) {
+  const [state, store] = useSereno();
+  const { journal, profile } = state;
+  const [open, setOpen] = useState(false);
+  const prompt = PROMPTS[new Date().getDate() % PROMPTS.length];
+
+  return (
+    <div className="view">
+      <div className="scene scene--dawn" />
+      <div className="view-pad" style={{ paddingTop: 10 }}>
+        <div className="rise" style={{ marginBottom: 18 }}>
+          <span className="kicker">Reflections</span>
+          <h1 className="display" style={{ fontSize: 32, marginTop: 8 }}>A page that listens<br />without judging.</h1>
+        </div>
+
+        {/* prompt of the day */}
+        <button className="card pad-l tap full rise d1" onClick={() => setOpen(true)}
+          style={{ textAlign: 'left', display: 'block', marginBottom: 18, background: 'linear-gradient(155deg,#FFFDF9,#F3E9DC)' }}>
+          <div className="row between">
+            <span className="kicker" style={{ color: 'var(--clay)' }}>Today’s prompt</span>
+            <Icon.edit size={18} />
+          </div>
+          <p className="display" style={{ fontSize: 21, margin: '12px 0 16px', lineHeight: 1.25 }}>{prompt}</p>
+          <span className="btn btn-primary" style={{ padding: '11px 18px', fontSize: 14.5 }}>
+            <Icon.plus size={16} /> Write a reflection
+          </span>
+        </button>
+
+        {journal.length === 0 ? (
+          <div className="glass pad-l rise d2" style={{ textAlign: 'center', marginTop: 8 }}>
+            <span style={{ color: 'var(--teal)' }}><Icon.book size={30} /></span>
+            <p className="lead" style={{ marginTop: 8, fontSize: 16 }}>Your reflections will gather here, like a journal only you can read.</p>
+          </div>
+        ) : (
+          <>
+            <div className="row between" style={{ margin: '8px 2px 12px' }}>
+              <span className="kicker" style={{ color: 'var(--ink)' }}>Your entries</span>
+              <span className="muted" style={{ fontSize: 13 }}>{journal.length}</span>
+            </div>
+            <div className="col gap-m">
+              {journal.map((e, i) => <JournalCard key={e.id} entry={e} onDelete={() => window.SerenoSync.deleteJournal(e.id)} />)}
+            </div>
+          </>
+        )}
+      </div>
+
+      <Sheet open={open} onClose={() => setOpen(false)}>
+        <JournalComposer prompt={prompt} onDone={() => setOpen(false)} />
+      </Sheet>
+    </div>
+  );
+}
+
+function JournalCard({ entry, onDelete }) {
+  const [confirm, setConfirm] = useState(false);
+  const d = new Date(entry.ts);
+  return (
+    <div className="card pad-l rise">
+      <div className="row between" style={{ marginBottom: 8 }}>
+        <span className="muted" style={{ fontSize: 12.5 }}>
+          {d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })} · {relTime(entry.ts)}
+        </span>
+        {confirm ? (
+          <span className="row gap-s">
+            <button className="chip" style={{ padding: '6px 11px', fontSize: 12 }} onClick={onDelete}>Delete</button>
+            <button className="chip" style={{ padding: '6px 11px', fontSize: 12 }} onClick={() => setConfirm(false)}>Keep</button>
+          </span>
+        ) : (
+          <button onClick={() => setConfirm(true)} style={{ color: 'var(--ink-soft)', opacity: .55 }}><Icon.trash size={17} /></button>
+        )}
+      </div>
+      {entry.prompt && <p className="serif-it muted" style={{ fontSize: 14, marginBottom: 8 }}>{entry.prompt}</p>}
+      <p style={{ fontSize: 15.5, lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>{entry.text}</p>
+    </div>
+  );
+}
+
+function JournalComposer({ prompt, onDone }) {
+  const [, store] = useSereno();
+  const [usePrompt, setUsePrompt] = useState(true);
+  const [text, setText] = useState('');
+  const save = () => {
+    if (!text.trim()) return;
+    window.SerenoSync.addJournal({ prompt: usePrompt ? prompt : '', text: text.trim() });
+    onDone();
+  };
+  return (
+    <div style={{ paddingBottom: 4 }}>
+      <h3 className="display" style={{ fontSize: 25, marginBottom: 12 }}>Write freely</h3>
+      <button className="card pad tap full" onClick={() => setUsePrompt(p => !p)}
+        style={{ textAlign: 'left', marginBottom: 14, opacity: usePrompt ? 1 : .5, border: usePrompt ? '1px solid var(--teal)' : '1px solid var(--line)' }}>
+        <span className="row between">
+          <span className="serif-it" style={{ fontSize: 15.5 }}>{prompt}</span>
+          <span style={{ color: 'var(--teal)', flexShrink: 0, marginLeft: 8 }}>{usePrompt ? <Icon.heart size={18} /> : <Icon.plus size={18} />}</span>
+        </span>
+      </button>
+      <textarea className="field" rows={7} autoFocus placeholder="Let it out, in your own words…" value={text}
+        onChange={e => setText(e.target.value)} style={{ fontSize: 16.5, lineHeight: 1.6 }} />
+      <button className="btn btn-teal btn-block btn-lg" style={{ marginTop: 16, opacity: text.trim() ? 1 : .4 }}
+        disabled={!text.trim()} onClick={save}>
+        <Icon.book size={18} /> Save reflection
+      </button>
+    </div>
+  );
+}
+
+Object.assign(window, { Journal, JournalCard, JournalComposer, PROMPTS });
+
+/* ===== insights.jsx ===== */
+/* Me — insights, trends, emergency support, profile, install */
+function MeScreen({ sub, setSub, go }) {
+  if (sub === 'emergency') return <Emergency onBack={() => setSub(null)} />;
+  return <MeHome go={go} setSub={setSub} />;
+}
+
+function MeHome({ go, setSub }) {
+  const [state, store] = useSereno();
+  const { profile, moods, journal } = state;
+  const last7 = window.SerenoStore.derive.last7(moods);
+  const triggers = window.SerenoStore.derive.topTriggers(moods);
+  const streak = window.SerenoStore.derive.streak(moods);
+  const insight = weeklyInsight(moods, profile);
+
+  return (
+    <div className="view">
+      <div className="scene scene--calm" />
+      <div className="view-pad" style={{ paddingTop: 10 }}>
+
+        {/* profile header */}
+        <div className="row rise" style={{ gap: 15, alignItems: 'center', marginBottom: 22 }}>
+          <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--ink)', color: 'var(--sand-0)', display: 'grid', placeItems: 'center', fontFamily: 'var(--serif)', fontSize: 27, fontWeight: 500, flexShrink: 0 }}>
+            {(profile.name || 'Y').slice(0, 1).toUpperCase()}
+          </div>
+          <div className="col" style={{ gap: 2 }}>
+            <span className="display" style={{ fontSize: 24 }}>{profile.name || 'You'}</span>
+            <span className="muted" style={{ fontSize: 13.5 }}>
+              {profile.exam ? `${profile.exam} · ${profile.stage || ''}` : 'Member of Sereno'}
+            </span>
+          </div>
+        </div>
+
+        {/* stat row */}
+        <div className="row gap-m rise d1" style={{ marginBottom: 18 }}>
+          <StatPill icon="flame" color="var(--clay)" value={streak} label="day streak" />
+          <StatPill icon="heart" color="var(--teal)" value={moods.length} label="check-ins" />
+          <StatPill icon="book" color="var(--lav)" value={journal.length} label="entries" />
+        </div>
+
+        {/* week chart */}
+        <div className="card pad-l rise d2" style={{ marginBottom: 16 }}>
+          <div className="row between" style={{ marginBottom: 16 }}>
+            <span className="kicker" style={{ color: 'var(--ink)' }}>This week’s mood</span>
+            <Icon.chart size={18} />
+          </div>
+          <WeekChart data={last7} />
+        </div>
+
+        {/* generated insight */}
+        <div className="glass pad-l rise d3" style={{ marginBottom: 16 }}>
+          <div className="row" style={{ gap: 8, marginBottom: 8, color: 'var(--teal)' }}>
+            <Icon.spark size={18} /><span className="kicker" style={{ color: 'var(--teal)' }}>Your pattern</span>
+          </div>
+          <p className="lead" style={{ fontSize: 16.5, lineHeight: 1.5 }}>{insight}</p>
+        </div>
+
+        {/* triggers */}
+        {triggers.length > 0 && (
+          <div className="card pad-l rise d3" style={{ marginBottom: 16 }}>
+            <span className="kicker" style={{ color: 'var(--ink)' }}>What’s been weighing on you</span>
+            <div className="col gap-s" style={{ marginTop: 14 }}>
+              {triggers.map(([name, count]) => {
+                const max = triggers[0][1];
+                return (
+                  <div key={name} className="row" style={{ gap: 12, alignItems: 'center' }}>
+                    <span style={{ width: 96, fontSize: 13.5, fontWeight: 600, flexShrink: 0 }}>{name}</span>
+                    <div style={{ flex: 1, height: 9, borderRadius: 99, background: 'var(--sand-2)', overflow: 'hidden' }}>
+                      <div style={{ width: `${(count / max) * 100}%`, height: '100%', borderRadius: 99, background: 'linear-gradient(90deg,var(--sage),var(--teal))' }} />
+                    </div>
+                    <span className="muted" style={{ fontSize: 12.5, width: 18, textAlign: 'right' }}>{count}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* actions */}
+        <div className="col gap-m rise d4" style={{ marginTop: 6 }}>
+          <LinkRow icon="shield" color="var(--rose)" title="Emergency support"
+            sub="Helplines & people you trust" onClick={() => setSub('emergency')} />
+          <InstallRow />
+          <LinkRow icon="chat" color="var(--lav)" title="Talk to Sereno"
+            sub="Your AI companion is always awake" onClick={() => go('companion')} />
+        </div>
+
+        <ResetRow store={store} />
+
+        <div style={{ textAlign: 'center', marginTop: 26, opacity: .6 }}>
+          <Logo size={26} withWord />
+          <p className="muted" style={{ fontSize: 11.5, marginTop: 8 }}>Sereno · You are more than a result.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StatPill({ icon, color, value, label }) {
+  const I = Icon[icon];
+  return (
+    <div className="glass pad" style={{ flex: 1, textAlign: 'center', padding: '16px 8px' }}>
+      <span style={{ color }}><I size={22} /></span>
+      <div style={{ fontSize: 23, fontWeight: 700, marginTop: 4 }}>{value}</div>
+      <div className="muted" style={{ fontSize: 11.5 }}>{label}</div>
+    </div>
+  );
+}
+
+function WeekChart({ data }) {
+  const has = data.some(d => d.score != null);
+  if (!has) return <p className="muted" style={{ fontSize: 14.5, textAlign: 'center', padding: '12px 0' }}>Check in a few times and your week will bloom here.</p>;
+  return (
+    <div className="row between" style={{ alignItems: 'flex-end', height: 130, gap: 8 }}>
+      {data.map((d, i) => {
+        const h = d.score != null ? 20 + (d.score / 5) * 92 : 8;
+        const m = d.score != null ? moodOf(Math.round(d.score)) : null;
+        return (
+          <div key={i} className="col" style={{ flex: 1, alignItems: 'center', gap: 8 }}>
+            <div style={{ flex: 1, display: 'flex', alignItems: 'flex-end', width: '100%', justifyContent: 'center' }}>
+              <div style={{
+                width: '74%', maxWidth: 30, height: h, borderRadius: 10,
+                background: m ? `linear-gradient(180deg,${m.color},${m.color}bb)` : 'var(--sand-2)',
+                transition: 'height .5s ease'
+              }} />
+            </div>
+            <span className="muted" style={{ fontSize: 11 }}>{['S', 'M', 'T', 'W', 'T', 'F', 'S'][d.date.getDay()]}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function LinkRow({ icon, color, title, sub, onClick }) {
+  const I = Icon[icon];
+  return (
+    <button className="card tap full" onClick={onClick} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '15px 16px', textAlign: 'left' }}>
+      <span style={{ width: 44, height: 44, borderRadius: 13, background: color + '2e', color: 'var(--ink)', display: 'grid', placeItems: 'center', flexShrink: 0 }}><I size={21} /></span>
+      <span className="col grow" style={{ gap: 1 }}>
+        <span style={{ fontWeight: 600, fontSize: 16 }}>{title}</span>
+        <span className="muted" style={{ fontSize: 13 }}>{sub}</span>
+      </span>
+      <Icon.chevR size={18} />
+    </button>
+  );
+}
+
+function InstallRow() {
+  const [open, setOpen] = useState(false);
+  const [deferred, setDeferred] = useState(null);
+  useEffect(() => {
+    const h = (e) => { e.preventDefault(); setDeferred(e); };
+    window.addEventListener('beforeinstallprompt', h);
+    return () => window.removeEventListener('beforeinstallprompt', h);
+  }, []);
+  const click = async () => {
+    if (deferred) { deferred.prompt(); setDeferred(null); }
+    else setOpen(true);
+  };
+  return (
+    <>
+      <LinkRow icon="download" color="var(--gold)" title="Install Sereno on your phone"
+        sub="Keep your calm one tap away" onClick={click} />
+      <Sheet open={open} onClose={() => setOpen(false)}>
+        <div style={{ paddingBottom: 6 }}>
+          <div style={{ textAlign: 'center' }}><Logo size={40} withWord /></div>
+          <h3 className="display" style={{ fontSize: 25, textAlign: 'center', margin: '16px 0 6px' }}>Add Sereno to your home screen</h3>
+          <p className="muted" style={{ textAlign: 'center', marginBottom: 18 }}>It works like a real app — full screen, offline-ready.</p>
+          <div className="col gap-m">
+            <InstallStep n="1" t="On iPhone (Safari)" s="Tap the Share button, then “Add to Home Screen.”" icon="download" />
+            <InstallStep n="2" t="On Android (Chrome)" s="Tap the ⋮ menu, then “Add to Home screen” or “Install app.”" icon="phone" />
+          </div>
+          <button className="btn btn-primary btn-block btn-lg" style={{ marginTop: 18 }} onClick={() => setOpen(false)}>Got it</button>
+        </div>
+      </Sheet>
+    </>
+  );
+}
+function InstallStep({ n, t, s }) {
+  return (
+    <div className="card pad row" style={{ gap: 13, alignItems: 'center' }}>
+      <span style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--teal)', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 700, flexShrink: 0 }}>{n}</span>
+      <div className="col" style={{ gap: 2 }}>
+        <span style={{ fontWeight: 600, fontSize: 15 }}>{t}</span>
+        <span className="muted" style={{ fontSize: 13, lineHeight: 1.4 }}>{s}</span>
+      </div>
+    </div>
+  );
+}
+
+function ResetRow({ store }) {
+  const [confirm, setConfirm] = useState(false);
+  return (
+    <div style={{ marginTop: 16, textAlign: 'center' }}>
+      {confirm ? (
+        <div className="card pad" style={{ background: '#fdf3ef' }}>
+          <p style={{ fontSize: 14.5, marginBottom: 12 }}>This erases all your data and restarts onboarding. Are you sure?</p>
+          <div className="row gap-s" style={{ justifyContent: 'center' }}>
+            <button className="btn btn-ghost" onClick={() => setConfirm(false)} style={{ padding: '10px 18px', fontSize: 14 }}>Cancel</button>
+            <button className="btn" style={{ background: 'var(--clay)', color: '#fff', padding: '10px 18px', fontSize: 14 }} onClick={() => window.SerenoSync.logout()}>Sign out & erase</button>
+          </div>
+        </div>
+      ) : (
+        <button className="muted" onClick={() => setConfirm(true)} style={{ fontSize: 13, textDecoration: 'underline', opacity: .6 }}>Reset my data</button>
+      )}
+    </div>
+  );
+}
+
+/* ---------------- Emergency ---------------- */
+function Emergency({ onBack }) {
+  const [state, store] = useSereno();
+  const lines = HELPLINES[state.settings.helplineRegion] || HELPLINES.IN;
+  const contacts = state.settings.contacts;
+  const [addOpen, setAddOpen] = useState(false);
+
+  return (
+    <div className="view">
+      <div className="scene scene--dawn" />
+      <div className="view-pad" style={{ paddingTop: 8 }}>
+        <div className="row between" style={{ padding: '4px 0 14px' }}>
+          <button className="chip" onClick={onBack} style={{ padding: 10, width: 42, justifyContent: 'center' }}><Icon.back size={18} /></button>
+          <span style={{ fontWeight: 600, fontSize: 15 }}>Emergency support</span>
+          <div style={{ width: 42 }} />
+        </div>
+
+        <div className="card pad-l rise" style={{ background: 'linear-gradient(150deg,#E2A0A0,#D98A6B)', color: '#fff', marginBottom: 18 }}>
+          <Icon.shield size={26} />
+          <h2 className="display" style={{ fontSize: 24, color: '#fff', margin: '8px 0 6px' }}>You matter, right now.</h2>
+          <p style={{ fontSize: 15, opacity: .95, lineHeight: 1.5 }}>If things feel like too much, reaching out is the bravest, strongest thing you can do. These lines are free, confidential, and open.</p>
+        </div>
+
+        <span className="kicker" style={{ color: 'var(--ink)' }}>24×7 Helplines (India)</span>
+        <div className="col gap-m" style={{ margin: '12px 0 22px' }}>
+          {lines.map(l => (
+            <a key={l.phone} href={`tel:${l.phone.replace(/[^0-9]/g, '')}`} className="card pad tap"
+              style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', color: 'inherit' }}>
+              <span style={{ width: 46, height: 46, borderRadius: '50%', background: 'var(--teal)', color: '#fff', display: 'grid', placeItems: 'center', flexShrink: 0 }}><Icon.phone size={21} /></span>
+              <span className="col grow" style={{ gap: 2 }}>
+                <span style={{ fontWeight: 600, fontSize: 15.5 }}>{l.name}</span>
+                <span className="muted" style={{ fontSize: 13 }}>{l.note}</span>
+              </span>
+              <span style={{ fontWeight: 700, color: 'var(--teal-deep)', fontSize: 15 }}>{l.phone}</span>
+            </a>
+          ))}
+        </div>
+
+        <div className="row between" style={{ marginBottom: 12 }}>
+          <span className="kicker" style={{ color: 'var(--ink)' }}>People I trust</span>
+          <button className="chip" style={{ padding: '7px 13px', fontSize: 13 }} onClick={() => setAddOpen(true)}><Icon.plus size={15} /> Add</button>
+        </div>
+        {contacts.length === 0 ? (
+          <div className="glass pad" style={{ textAlign: 'center' }}>
+            <p className="muted" style={{ fontSize: 14 }}>Save a parent, friend, or mentor here so they’re one tap away on a hard day.</p>
+          </div>
+        ) : (
+          <div className="col gap-m">
+            {contacts.map(c => (
+              <div key={c.id} className="card pad row" style={{ gap: 14, alignItems: 'center' }}>
+                <span style={{ width: 44, height: 44, borderRadius: '50%', background: 'var(--lav)', color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 600, flexShrink: 0 }}>{c.name.slice(0, 1).toUpperCase()}</span>
+                <span className="col grow"><span style={{ fontWeight: 600, fontSize: 15.5 }}>{c.name}</span><span className="muted" style={{ fontSize: 13 }}>{c.phone}</span></span>
+                <a href={`tel:${c.phone.replace(/[^0-9]/g, '')}`} className="chip" style={{ background: 'var(--teal)', color: '#fff' }}><Icon.phone size={16} /></a>
+                <button onClick={() => window.SerenoSync.removeContact(c.id)} style={{ color: 'var(--ink-soft)', opacity: .5 }}><Icon.trash size={17} /></button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <Sheet open={addOpen} onClose={() => setAddOpen(false)}>
+        <AddContact onDone={() => setAddOpen(false)} store={store} />
+      </Sheet>
+    </div>
+  );
+}
+
+function AddContact({ onDone, store }) {
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  return (
+    <div style={{ paddingBottom: 4 }}>
+      <h3 className="display" style={{ fontSize: 24, marginBottom: 16 }}>Add someone you trust</h3>
+      <div className="col gap-m">
+        <input className="field" placeholder="Name (e.g. Mum, Aryan)" value={name} onChange={e => setName(e.target.value)} autoFocus />
+        <input className="field" type="tel" placeholder="Phone number" value={phone} onChange={e => setPhone(e.target.value)} />
+      </div>
+      <button className="btn btn-teal btn-block btn-lg" style={{ marginTop: 16, opacity: name && phone ? 1 : .4 }}
+        disabled={!name || !phone} onClick={() => { window.SerenoSync.addContact({ name, phone }); onDone(); }}>Save contact</button>
+    </div>
+  );
+}
+
+/* ---------- weekly insight generator ---------- */
+function weeklyInsight(moods, profile) {
+  if (moods.length < 2) return `As you check in over the next few days, ${profile.name || 'I'}’ll start to notice gentle patterns here — your better days, your harder ones, and what tends to lift you.`;
+  const last7 = window.SerenoStore.derive.last7(moods).filter(d => d.score != null);
+  const avg = last7.reduce((s, d) => s + d.score, 0) / (last7.length || 1);
+  const trig = window.SerenoStore.derive.topTriggers(moods)[0]?.[0];
+  const name = profile.name || 'you';
+  if (avg >= 3.7) return `You’ve had more steady days than heavy ones this week, ${name}. Whatever you’ve been doing — keep a little room for it, even when the schedule tightens.`;
+  if (avg >= 2.6) return `This week has been a real mix${trig ? `, and ${trig.toLowerCase()} keeps showing up when things dip` : ''}. That’s worth knowing — it means it’s a pattern to care for, not a flaw in you.`;
+  return `It’s been a heavy week, ${name}${trig ? `, with ${trig.toLowerCase()} weighing most` : ''}. Please be gentle with the version of you getting through it. Small resets count, and asking for support is strength, not weakness.`;
+}
+
+Object.assign(window, { MeScreen, Emergency, weeklyInsight, WeekChart, StatPill, LinkRow });
+
+/* ===== app.jsx ===== */
+/* App root — auth gate → onboarding gate → tabbed app.
+   Route persists across refresh. Hydrates from backend on load. */
+function App() {
+  const [state] = useSereno();
+  const [authed, setAuthed] = useState(window.SerenoApi.isAuthed());
+  const [booting, setBooting] = useState(window.SerenoApi.isAuthed());
+
+  useEffect(() => {
+    let alive = true;
+    if (window.SerenoApi.isAuthed()) {
+      window.SerenoSync.hydrate()
+        .then(() => { if (alive) { setAuthed(true); setBooting(false); } })
+        .catch(() => { if (alive) { setAuthed(false); setBooting(false); } });
+    }
+    return () => { alive = false; };
+  }, []);
+
+  const onboarded = state.profile.onboarded;
+
+  const saved = window.SerenoStore.getRoute();
+  const [route, setRoute] = useState(saved || { tab: 'home', sub: null });
+  useEffect(() => { window.SerenoStore.setRoute(route); }, [route]);
+
+  const go = useCallback((tab, sub = null) => {
+    setRoute({ tab, sub });
+    requestAnimationFrame(() => {
+      const v = document.querySelector('.view');
+      if (v) v.scrollTop = 0;
+    });
+  }, []);
+  const setSub = useCallback((sub) => setRoute((r) => ({ ...r, sub })), []);
+
+  if (booting) {
+    return (
+      <div className="shell">
+        <StatusBar />
+        <div className="view center" style={{ display: 'grid', placeItems: 'center' }}>
+          <BreathingLotus size={120} />
+        </div>
+      </div>
+    );
+  }
+
+  if (!authed) {
+    return (
+      <div className="shell">
+        <StatusBar />
+        <Auth onAuthed={() => setAuthed(true)} />
+      </div>
+    );
+  }
+
+  if (!onboarded) {
+    return (
+      <div className="shell">
+        <StatusBar />
+        <Onboarding />
+      </div>
+    );
+  }
+
+  const TABS = [
+    { id: 'home', icon: 'home', label: 'Home' },
+    { id: 'calm', icon: 'wind', label: 'Calm' },
+    { id: 'companion', icon: 'chat', label: 'Sereno', center: true },
+    { id: 'journal', icon: 'book', label: 'Journal' },
+    { id: 'me', icon: 'user', label: 'Me' },
+  ];
+
+  return (
+    <div className="shell">
+      <StatusBar />
+
+      <aside className="rail">
+        <div className="rail-brand"><Logo size={30} withWord /></div>
+        <nav className="rail-nav">
+          {TABS.map((t) => {
+            const I = Icon[t.icon];
+            return (
+              <button key={t.id} className="rail-btn" data-active={route.tab === t.id} onClick={() => go(t.id)}>
+                <I size={22} /><span>{t.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </aside>
+
+      <div key={route.tab} className="grow stage" style={{ display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+        {route.tab === 'home' && <Home go={go} />}
+        {route.tab === 'calm' && <Calm sub={route.sub} setSub={setSub} go={go} />}
+        {route.tab === 'companion' && <Companion go={go} />}
+        {route.tab === 'journal' && <Journal go={go} />}
+        {route.tab === 'me' && <MeScreen sub={route.sub} setSub={setSub} go={go} />}
+      </div>
+
+      <nav className="nav">
+        <div className="nav-inner">
+          {TABS.map((t) => {
+            const active = route.tab === t.id;
+            const I = Icon[t.icon];
+            if (t.center) {
+              return (
+                <button key={t.id} className="nav-btn" data-active={active} onClick={() => go(t.id)} style={{ flex: '0 0 auto' }}>
+                  <span style={{
+                    width: 52, height: 52, borderRadius: '50%', marginTop: -22,
+                    background: active ? 'linear-gradient(150deg,#9CC4B7,#2E6E78)' : 'var(--ink)',
+                    color: '#fff', display: 'grid', placeItems: 'center',
+                    boxShadow: '0 10px 22px rgba(46,110,120,.4)', border: '3px solid var(--sand-0)',
+                    transition: 'background .25s',
+                  }}>
+                    <I size={24} />
+                  </span>
+                  <span style={{ marginTop: 3 }}>{t.label}</span>
+                </button>
+              );
+            }
+            return (
+              <button key={t.id} className="nav-btn" data-active={active} onClick={() => go(t.id)}>
+                <I size={23} /><span>{t.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+</script>
+</body>
+</html>

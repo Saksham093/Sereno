@@ -1,0 +1,328 @@
+/* ============================================================
+   SERENO — warm, calm wellness companion for students
+   Design system: warm sand base + Sereno teal/sage brand
+   ============================================================ */
+:root{
+  /* warm neutrals */
+  --sand-0:#FCF8F2;
+  --sand-1:#F5EEE3;
+  --sand-2:#ECE1D2;
+  --sand-3:#E1D2BE;
+  --paper:#FFFDF9;
+
+  /* brand teals (from Sereno lotus) */
+  --ink:#163A40;
+  --ink-soft:#2B5158;
+  --teal:#2E6E78;
+  --teal-deep:#1B4C54;
+  --sage:#9CC4B7;
+  --sage-soft:#C8E0D7;
+
+  /* warm accents */
+  --peach:#E9AE90;
+  --clay:#D98A6B;
+  --lav:#B7A6CC;
+  --gold:#DAB76C;
+  --rose:#E2A0A0;
+
+  --line:rgba(22,58,64,.12);
+  --line-2:rgba(22,58,64,.07);
+  --shadow-1:0 1px 2px rgba(22,58,64,.05), 0 8px 24px rgba(22,58,64,.06);
+  --shadow-2:0 2px 6px rgba(22,58,64,.07), 0 20px 50px rgba(22,58,64,.12);
+  --glass:rgba(255,253,249,.62);
+  --glass-2:rgba(255,253,249,.42);
+
+  --r-s:14px; --r-m:20px; --r-l:28px; --r-xl:36px;
+
+  --serif:'Newsreader', Georgia, serif;
+  --sans:'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+
+  --app-w:430px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:#E7DDCD;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;color:inherit}
+::selection{background:var(--sage-soft)}
+
+/* ---------- ambient backdrop (desktop letterbox) ---------- */
+#bg{
+  position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(50% 40% at 18% 12%, rgba(200,224,215,.9), transparent 70%),
+    radial-gradient(46% 38% at 88% 20%, rgba(233,174,144,.55), transparent 70%),
+    radial-gradient(60% 50% at 80% 92%, rgba(183,166,204,.5), transparent 72%),
+    radial-gradient(50% 44% at 10% 90%, rgba(156,196,183,.6), transparent 70%),
+    linear-gradient(160deg,#EFE6D7,#E4D8C6);
+}
+#bg::after{content:"";position:absolute;inset:-20%;
+  background:radial-gradient(40% 30% at 50% 30%, rgba(255,255,255,.35), transparent 70%);
+  animation:drift 26s ease-in-out infinite alternate;}
+@keyframes drift{from{transform:translate3d(-3%,-2%,0) scale(1.05)}to{transform:translate3d(4%,3%,0) scale(1.1)}}
+
+/* ---------- app shell (the phone) ---------- */
+#root{position:relative;z-index:1;height:100%}
+.shell{
+  position:relative;
+  width:min(var(--app-w),100vw);
+  height:min(932px,100vh);
+  margin:0 auto;
+  background:var(--sand-0);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:var(--shadow-2);
+}
+@media(min-width:480px){
+  #root{display:flex;align-items:center;justify-content:center;padding:18px}
+  .shell{height:min(900px,calc(100vh - 36px));border-radius:46px;
+    border:1px solid rgba(255,255,255,.6);}
+}
+
+/* scene background inside the app, swappable per screen */
+.scene{position:absolute;inset:0;z-index:0;transition:opacity .6s ease}
+.scene--dawn{background:
+  radial-gradient(70% 45% at 50% 0%, rgba(233,174,144,.4), transparent 60%),
+  radial-gradient(80% 50% at 80% 100%, rgba(183,166,204,.32), transparent 70%),
+  radial-gradient(70% 40% at 10% 92%, rgba(156,196,183,.4), transparent 70%),
+  linear-gradient(180deg,var(--sand-0),var(--sand-1));}
+.scene--calm{background:
+  radial-gradient(80% 50% at 50% 0%, rgba(200,224,215,.6), transparent 65%),
+  radial-gradient(70% 45% at 85% 90%, rgba(183,166,204,.3), transparent 70%),
+  linear-gradient(180deg,var(--sand-0),#EFEFE9);}
+
+/* the scrolling viewport for a screen */
+.view{position:relative;z-index:2;flex:1;overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view-pad{padding:0 22px calc(120px + env(safe-area-inset-bottom))}
+
+/* status bar */
+.statusbar{position:relative;z-index:3;display:flex;justify-content:space-between;
+  align-items:center;padding:14px 26px 6px;font-size:14px;font-weight:600;color:var(--ink);}
+.statusbar .sb-icons{display:flex;gap:7px;align-items:center;opacity:.85}
+
+/* ---------- type ---------- */
+.display{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.04;color:var(--ink)}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--teal)}
+.lead{font-family:var(--serif);font-size:19px;line-height:1.45;color:var(--ink-soft)}
+.muted{color:var(--ink-soft);opacity:.8}
+.serif-it{font-family:var(--serif);font-style:italic}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-weight:600;font-size:16px;border-radius:99px;padding:15px 24px;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--ink);color:var(--sand-0);box-shadow:0 10px 24px rgba(22,58,64,.24)}
+.btn-primary:hover{background:var(--teal-deep)}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 10px 24px rgba(46,110,120,.3)}
+.btn-ghost{background:rgba(255,253,249,.7);color:var(--ink);border:1px solid var(--line)}
+.btn-block{display:flex;width:100%}
+.btn-lg{padding:18px 26px;font-size:17px}
+
+/* ---------- cards ---------- */
+.card{background:var(--paper);border:1px solid var(--line-2);border-radius:var(--r-l);
+  box-shadow:var(--shadow-1)}
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(1.1);
+  -webkit-backdrop-filter:blur(18px) saturate(1.1);border:1px solid rgba(255,255,255,.55);
+  border-radius:var(--r-l);box-shadow:var(--shadow-1)}
+.pad{padding:20px}
+.pad-l{padding:24px}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:99px;
+  font-size:14px;font-weight:600;background:rgba(255,253,249,.7);border:1px solid var(--line);
+  color:var(--ink-soft);transition:all .18s ease}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--sand-0);border-color:var(--ink)}
+
+/* ---------- bottom nav ---------- */
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:20;
+  padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+  display:flex;justify-content:space-around;align-items:flex-end;
+  background:linear-gradient(180deg, rgba(252,248,242,0), rgba(252,248,242,.92) 38%);
+}
+.nav-inner{display:flex;justify-content:space-around;align-items:center;gap:4px;width:100%;
+  background:var(--glass);backdrop-filter:blur(20px) saturate(1.1);
+  -webkit-backdrop-filter:blur(20px) saturate(1.1);
+  border:1px solid rgba(255,255,255,.6);border-radius:28px;padding:9px 8px;
+  box-shadow:var(--shadow-2)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:7px 4px;border-radius:18px;color:var(--ink-soft);opacity:.62;
+  font-size:10.5px;font-weight:600;letter-spacing:.01em;transition:all .2s ease}
+.nav-btn .ic{transition:transform .2s ease}
+.nav-btn[data-active="true"]{opacity:1;color:var(--teal-deep)}
+.nav-btn[data-active="true"] .ic{transform:translateY(-1px)}
+
+/* sheet / modal */
+.scrim{position:absolute;inset:0;z-index:40;background:rgba(22,58,64,.32);
+  backdrop-filter:blur(3px);display:flex;align-items:flex-end;animation:fade .25s ease}
+.sheet{background:var(--sand-0);width:100%;border-radius:30px 30px 0 0;
+  padding:10px 22px calc(26px + env(safe-area-inset-bottom));max-height:92%;overflow-y:auto;
+  box-shadow:0 -10px 40px rgba(22,58,64,.25);animation:slideup .32s cubic-bezier(.2,.8,.2,1);scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.grabber{width:42px;height:5px;border-radius:99px;background:var(--line);margin:8px auto 14px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideup{from{transform:translateY(40px);opacity:.4}to{transform:translateY(0);opacity:1}}
+
+/* logo */
+.logo-mark{display:block}
+.wordmark{font-family:var(--serif);letter-spacing:.04em;font-weight:500;color:var(--ink)}
+
+/* helpers */
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.gap-s{gap:8px}.gap-m{gap:12px}.gap-l{gap:16px}
+.grow{flex:1}
+.center{align-items:center;justify-content:center}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.full{width:100%}
+.tap{transition:transform .15s ease}.tap:active{transform:scale(.97)}
+.fade-in{animation:fadein .5s ease both}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.19s}.d4{animation-delay:.26s}.d5{animation-delay:.33s}
+
+/* segmented */
+.seg{display:flex;background:rgba(22,58,64,.06);border-radius:99px;padding:4px;gap:4px}
+.seg button{flex:1;padding:9px 12px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--ink-soft)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow-1)}
+
+/* inputs */
+.field{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);
+  padding:15px 17px;font-size:16px;outline:none;transition:border .2s ease, box-shadow .2s}
+.field:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(46,110,120,.12)}
+textarea.field{resize:none;line-height:1.5}
+
+/* progress dots */
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:all .3s ease}
+.dots i[data-on="true"]{background:var(--teal);width:20px}
+
+
+/* ============================================================
+   Onboarding & auth: keep the footer button pinned and visible,
+   let the question area scroll if it's tall. Applies on every size.
+   ============================================================ */
+.shell:not(:has(.rail)) > .view{
+  display:flex;
+  flex-direction:column;
+}
+.shell:not(:has(.rail)) > .view > .view-pad:not(.auth-pad){
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-height:0;          /* allow inner scroll instead of overflow */
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001s !important;transition-duration:.05s !important}
+}
+
+/* ============================================================
+   RESPONSIVE: phone frame on mobile → full-width app on desktop
+   ============================================================ */
+
+/* side rail is hidden by default (mobile-first) */
+.rail{display:none}
+
+/* Auth form spacing */
+.auth-field{display:block;margin-bottom:14px}
+.auth-field .kicker{display:block;margin-bottom:7px;font-size:11px}
+
+@media (min-width:900px){
+  body{overflow:hidden}
+  #root{display:block;height:100vh;padding:0}
+
+  /* Default desktop shell = full viewport, no phone frame. */
+  .shell{
+    width:100vw;max-width:none;height:100vh;
+    margin:0;border-radius:0;border:none;
+    background:var(--sand-0);
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+  /* hide the faux phone status bar on desktop */
+  .shell > .statusbar{display:none}
+
+  /* Auth & onboarding (no side rail): show as a centered card that can
+     scroll internally so the footer button is always reachable. */
+  .shell:not(:has(.rail)) > .view{
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    overflow-y:auto;
+  }
+  .shell:not(:has(.rail)) .view-pad,
+  .shell:not(:has(.rail)) .auth-pad{
+    max-width:480px;
+    width:100%;
+    margin:0 auto;
+    padding-left:24px;
+    padding-right:24px;
+    /* the inline min-height:100% on these screens, combined with flex-start
+       + scroll above, keeps the bottom button on-screen and reachable */
+    min-height:auto;
+  }
+  /* vertically center shorter screens (auth) without clipping taller ones */
+  .shell:not(:has(.rail)) .auth-pad{
+    min-height:100%;
+    justify-content:center;
+  }
+
+  /* Tabbed app shell (has a .rail) = sidebar + content grid. */
+  .shell:has(.rail){
+    display:grid;
+    grid-template-columns:248px 1fr;
+    grid-template-rows:1fr;
+  }
+
+  .rail{
+    display:flex;flex-direction:column;gap:6px;
+    grid-row:1;grid-column:1;
+    padding:26px 16px;border-right:1px solid var(--line);
+    background:var(--paper);
+  }
+  .rail-brand{padding:4px 10px 22px}
+  .rail-nav{display:flex;flex-direction:column;gap:4px}
+  .rail-btn{
+    display:flex;align-items:center;gap:13px;
+    padding:13px 15px;border-radius:16px;
+    font-size:15.5px;font-weight:600;color:var(--ink-soft);
+    text-align:left;transition:background .18s,color .18s;
+  }
+  .rail-btn:hover{background:var(--sand-1)}
+  .rail-btn[data-active="true"]{background:rgba(46,110,120,.1);color:var(--teal-deep)}
+
+  /* main content stage scrolls; centred reading column for comfort */
+  .stage{
+    grid-row:1;grid-column:2;
+    min-height:0;overflow:hidden;position:relative;
+  }
+  .stage .view{padding-bottom:40px}
+  .stage .view-pad{
+    max-width:760px;margin:0 auto;
+    padding-left:32px;padding-right:32px;
+    padding-bottom:48px;
+  }
+  /* the bottom tab bar is mobile-only */
+  .shell > .nav{display:none}
+
+  /* let dashboards breathe into two columns on wide screens */
+  .stage .view-pad.dash{max-width:1100px}
+}
+
+@media (min-width:1280px){
+  .shell{grid-template-columns:280px 1fr}
+}

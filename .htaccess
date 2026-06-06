@@ -1,0 +1,3 @@
+# SPA-ish: serve index.html at the root; allow real files/dirs through.
+DirectoryIndex index.html
+Options -Indexes

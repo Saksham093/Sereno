@@ -1,0 +1,4 @@
+# Allow only the front controller to be executed directly.
+<FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm)$">
+  Require all denied
+</FilesMatch>

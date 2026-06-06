@@ -1,0 +1,43 @@
+SERENO — READ THIS FIRST
+========================
+
+If you saw the OLD layout/behaviour after downloading a new version, your
+browser cached the old files. Do ONE of these before testing:
+
+  • Hard refresh: Ctrl + Shift + R  (Windows)  /  Cmd + Shift + R  (Mac)
+  • Or open in an Incognito/Private window
+  • Or: DevTools (F12) > Application > Service Workers > "Unregister",
+    then Application > Storage > "Clear site data"
+
+(The new index.html now auto-unregisters old service workers, so a single
+hard refresh is normally enough.)
+
+HOW TO RUN
+----------
+1. Unzip this folder.
+2. Open a terminal INSIDE the unzipped 'sereno' folder.
+3. Run:           php -S 127.0.0.1:8000
+4. Open in browser:   http://127.0.0.1:8000/index.html
+   (Do NOT double-click index.html — it must be served over http://)
+
+TWO WAYS TO RUN THE FRONTEND
+----------------------------
+• index.html            — normal multi-file app (recommended)
+• index-standalone.html — everything inlined in one file. Use this if the
+                          multi-file version misbehaves; it rules out any
+                          file-loading/caching problems. Still needs the
+                          PHP backend (api/) and the assets/ folder.
+
+OPTIONAL: REAL AI CHAT
+----------------------
+Without a key, the companion uses a built-in supportive fallback (works fine).
+For real Claude replies, get a key at console.anthropic.com (API Keys > Create),
+add a little credit, then run:
+
+   ANTHROPIC_API_KEY=sk-ant-your-key  php -S 127.0.0.1:8000
+
+THE DATABASE
+------------
+You don't create it manually. On first registration it appears automatically
+at:  api/data/sereno.sqlite
+Set SERENO_DB_PATH only if you want it stored elsewhere.

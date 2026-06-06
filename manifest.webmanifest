@@ -1,0 +1,14 @@
+{
+  "name": "Sereno — Calm through exam season",
+  "short_name": "Sereno",
+  "description": "A warm, private companion to track mood and ease exam stress.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FCF8F2",
+  "theme_color": "#163A40",
+  "icons": [
+    { "src": "assets/favicon.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/sereno-mark.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

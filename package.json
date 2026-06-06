@@ -1,0 +1,9 @@
+{
+  "name": "sereno-frontend",
+  "version": "1.0.0",
+  "description": "Sereno student wellness companion — frontend logic tests",
+  "private": true,
+  "scripts": {
+    "test": "node tests/js/derive.test.js && node tests/js/api.test.js"
+  }
+}

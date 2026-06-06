@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sereno — Calm through exam season</title>
+<meta name="description" content="A warm, private companion to help students track mood, ease exam stress, and feel supported." />
+<meta name="theme-color" content="#163A40" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Sereno" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="bg"></div>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+<!-- expose React hooks globally for the multi-file Babel setup -->
+<script>
+  (function () {
+    var h = ['useState','useEffect','useRef','useCallback','useMemo','useContext','createContext','useLayoutEffect'];
+    h.forEach(function (k) { window[k] = React[k]; });
+  })();
+</script>
+
+<!-- persistence + networking (plain JS, load before components) -->
+<script src="store.js"></script>
+<script src="js/api.js"></script>
+<script src="js/sync.js"></script>
+
+<!-- React components (Babel) -->
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="ui.jsx"></script>
+<script type="text/babel" src="auth.jsx"></script>
+<script type="text/babel" src="onboarding.jsx"></script>
+<script type="text/babel" src="home.jsx"></script>
+<script type="text/babel" src="calm.jsx"></script>
+<script type="text/babel" src="companion.jsx"></script>
+<script type="text/babel" src="journal.jsx"></script>
+<script type="text/babel" src="insights.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+
+<!-- Clear any previously-cached version so updates always take effect.
+     (Re-enable registration once you're done iterating — see README.) -->
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (regs) {
+      regs.forEach(function (r) { r.unregister(); });
+    });
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (keys) { keys.forEach(function (k) { caches.delete(k); }); });
+    }
+  }
+</script>
+</body>
+</html>
